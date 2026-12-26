@@ -174,30 +174,48 @@
   /* Tabs */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     background: var(--surface-2);
     padding: 4px;
     border-radius: 14px;
     margin-bottom: 16px;
   }
+  @media (min-width: 600px) {
+    .nav-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
   .nav-tab {
     border: none;
     background: transparent;
     color: var(--ink-muted);
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 10px 2px;
+    padding: 9px 2px;
     border-radius: 10px;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.25;
   }
   .nav-tab.active {
     background: var(--surface);
     color: var(--brand);
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .nav-tab.nav-tab-syn { color: var(--amber); }
+  .nav-tab.nav-tab-syn.active {
+    color: var(--brand);
+    box-shadow: inset 0 0 0 1.5px var(--gold), 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .nav-tab.nav-tab-idi { color: #6D28D9; }
+  .nav-tab.nav-tab-idi.active {
+    color: #6D28D9;
+    box-shadow: inset 0 0 0 1.5px #7C3AED, 0 1px 4px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .nav-tab.nav-tab-idi { color: #C4B5FD; }
+    .nav-tab.nav-tab-idi.active { color: #C4B5FD; }
   }
 
   /* Section heads */
@@ -741,6 +759,141 @@
   }
   .speak-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* 🔁 같은 뜻 찾기 */
+  .syn-subnav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .syn-subnav .chip { flex: 0 0 auto; }
+  .syn-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+  .syn-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .syn-tag.tv { background: var(--brand-soft); color: var(--brand); }
+  .syn-tag.pv { background: var(--gold-soft); color: var(--amber); }
+  .syn-tag.set { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .syn-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .syn-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .syn-side { min-width: 0; }
+  .syn-eq {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .syn-members {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .syn-member {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px 7px;
+    font-size: clamp(14px, 4.2vw, 17px);
+    font-weight: 800;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  .syn-member.rep { background: var(--brand-soft); border-color: var(--brand); }
+  .syn-member-eq { font-weight: 800; color: var(--ink-muted); }
+  .syn-kr {
+    margin-top: 9px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--brand);
+  }
+  .syn-point {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: var(--gold-soft);
+    border-radius: 9px;
+    padding: 7px 9px;
+    line-height: 1.45;
+  }
+  .syn-ex {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .syn-ex b { color: var(--ink); font-weight: 800; }
+  .syn-ex-row { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+  .syn-ex-row .syn-ex { flex: 1; min-width: 120px; }
+  .hidden-syn { filter: blur(5px); user-select: none; cursor: pointer; }
+  .q-stem {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 2px 0 2px;
+  }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .match-item {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    text-align: center;
+    min-height: 52px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .match-item.left { background: var(--surface); }
+  .match-item.right { background: var(--surface-2); }
+  .match-item.sel {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .match-item.done {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+    opacity: 0.65;
+    cursor: default;
+  }
+  .match-item.bad {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: var(--red);
+    animation: matchShake 0.3s;
+  }
+  @keyframes matchShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
   .book-footnote {
     margin: 16px 2px 0;
     font-size: 12px;
@@ -784,6 +937,8 @@
       <button class="nav-tab active" data-tab="home">🏠 홈</button>
       <button class="nav-tab" data-tab="words">➕ 단어</button>
       <button class="nav-tab" data-tab="study">📖 학습</button>
+      <button class="nav-tab nav-tab-syn" data-tab="synonym">🔁 같은 뜻 찾기</button>
+      <button class="nav-tab nav-tab-idi" data-tab="idioms">📙 숙어</button>
       <button class="nav-tab" data-tab="wrong">❗ 오답</button>
       <button class="nav-tab" data-tab="backup">💾 백업</button>
     </div>
@@ -880,6 +1035,16 @@
         <button class="btn btn-secondary sm" id="toggleBlindBtn">뜻 가리기</button>
       </div>
       <div id="studyList"></div>
+    </div>
+
+    <!-- Tab: Same meaning finder (같은 뜻 찾기) -->
+    <div id="tabSynonym" style="display:none;">
+      <div id="synRoot"></div>
+    </div>
+
+    <!-- Tab: Idioms (숙어) -->
+    <div id="tabIdioms" style="display:none;">
+      <div id="idiRoot"></div>
     </div>
 
     <!-- Tab: Wrong note & history -->
@@ -2202,6 +2367,8 @@ function refreshAll() {
   renderWordList();
   renderStudy();
   renderWrong();
+  if (currentTab === "synonym" && !synQuiz && !synMatch) renderSynonym();
+  if (currentTab === "idioms" && !idiQuiz) renderIdioms();
 }
 
 function switchTab(tab) {
@@ -2210,11 +2377,15 @@ function switchTab(tab) {
   document.getElementById("tabHome").style.display = tab === "home" ? "" : "none";
   document.getElementById("tabWords").style.display = tab === "words" ? "" : "none";
   document.getElementById("tabStudy").style.display = tab === "study" ? "" : "none";
+  document.getElementById("tabSynonym").style.display = tab === "synonym" ? "" : "none";
+  document.getElementById("tabIdioms").style.display = tab === "idioms" ? "" : "none";
   document.getElementById("tabWrong").style.display = tab === "wrong" ? "" : "none";
   document.getElementById("tabBackup").style.display = tab === "backup" ? "" : "none";
   if (tab === "home") renderHome();
   if (tab === "words") renderWordList();
   if (tab === "study") renderStudy();
+  if (tab === "synonym") renderSynonym();
+  if (tab === "idioms") renderIdioms();
   if (tab === "wrong") renderWrong();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -2624,6 +2795,1632 @@ function showBackupStatus(el, msg, ok) {
 }
 
 // ============================================================
+// 🔁 같은 뜻 찾기 (유의어 짝)
+//   저장: kmv_synonyms · 기록: kmv_syn_history · 시드 플래그: kmv_syn_seeded_v1
+// ============================================================
+const SYN_KEY = STORE_PREFIX + "synonyms";
+const SYN_HISTORY_KEY = STORE_PREFIX + "syn_history";
+const SYN_SEED_FLAG = "kmv_syn_seeded_v1";
+const SYN_MODES = [
+  { key: "view", label: "📖 보기" },
+  { key: "choice", label: "🎯 4지선다" },
+  { key: "spell", label: "✍️ 직접 쓰기" },
+  { key: "match", label: "🔗 짝 맞추기" },
+  { key: "manage", label: "➕ 추가·관리" }
+];
+
+// 기본 13세트 (12/26 사진 3장: 3문형 타동사↔자동사+전치사 11쌍 + 전치사구 4종 1세트 + consist of 3종 1세트)
+const SYN_SEED = [
+  {id:"sy01", kind:"tv", tv:"answer", pv:"reply to / respond to", kr:"~에 대답하다",
+   point:"answer는 전치사 없이 목적어를 바로 받아요. reply·respond는 자동사라 to가 필요해요.",
+   exTv:"She answered the question.", exPv:"She replied to the question."},
+  {id:"sy02", kind:"tv", tv:"attend", pv:"participate in", kr:"~에 참석하다",
+   point:"attend는 전치사 없이 목적어를 바로 받아요. participate는 in이 필요해요.",
+   exTv:"I attend school every day.", exPv:"She participated in the contest."},
+  {id:"sy03", kind:"tv", tv:"suit / become", pv:"go well with", kr:"~와 어울리다",
+   point:"suit·become은 목적어를 바로 받아요. go well with는 with가 필요해요.",
+   exTv:"This color suits you.", exPv:"This color goes well with your shoes."},
+  {id:"sy04", kind:"tv", tv:"consider", pv:"think about", kr:"~을 고려하다",
+   point:"consider는 about 없이 목적어를 바로 받아요. think는 about이 필요해요.",
+   exTv:"Please consider my plan.", exPv:"Please think about my plan."},
+  {id:"sy05", kind:"tv", tv:"discuss", pv:"talk over / talk about", kr:"~에 대해 논의하다",
+   point:"discuss는 about 없이 목적어를 바로 받아요. talk는 over·about 같은 전치사가 필요해요.",
+   exTv:"We discussed the problem.", exPv:"We talked over the problem."},
+  {id:"sy06", kind:"tv", tv:"resemble", pv:"look like", kr:"~을 닮다",
+   point:"resemble은 like 없이 목적어를 바로 받아요. look like는 like가 필요해요.",
+   exTv:"She resembles her mother.", exPv:"She looks like her mother."},
+  {id:"sy07", kind:"tv", tv:"enter", pv:"go into", kr:"~에 들어가다",
+   point:"enter는 into 없이 목적어를 바로 받아요. go는 into가 필요해요.",
+   exTv:"He entered the room.", exPv:"He went into the room."},
+  {id:"sy08", kind:"tv", tv:"leave", pv:"depart from", kr:"~을 떠나다",
+   point:"leave는 from 없이 목적어를 바로 받아요. depart는 자동사라 from이 필요해요.",
+   exTv:"He left Seoul.", exPv:"The train departed from Seoul."},
+  {id:"sy09", kind:"tv", tv:"mention", pv:"speak about / talk about / refer to", kr:"~을 언급하다",
+   point:"mention은 목적어를 바로 받아요. speak·talk about, refer to는 전치사가 필요해요.",
+   exTv:"She mentioned the plan.", exPv:"She talked about the plan."},
+  {id:"sy10", kind:"tv", tv:"oppose", pv:"object to", kr:"~에 반대하다",
+   point:"oppose는 to 없이 목적어를 바로 받아요. object는 to가 필요해요.",
+   exTv:"Many people oppose the plan.", exPv:"Many people object to the plan."},
+  {id:"sy11", kind:"tv", tv:"reach", pv:"arrive at / get to", kr:"~에 도착하다",
+   point:"reach는 at·to 없이 목적어를 바로 받아요. arrive at·get to는 전치사가 필요해요.",
+   exTv:"We reached the station.", exPv:"We arrived at the station."},
+  {id:"sy12", kind:"set", tv:"due to", pv:"owing to / because of / thanks to", kr:"~때문에",
+   point:"뒤에 명사(구)가 오는 전치사구 유의어 4종 세트예요. due to / owing to / because of / thanks to + 명사.",
+   exTv:"The game was canceled due to heavy rain.", exPv:"The game was canceled because of heavy rain."},
+  {id:"sy13", kind:"set", tv:"consist of", pv:"be composed of / be made up of", kr:"~로 구성되다",
+   point:"consist of는 능동형만 써요. 수동태(is consisted of)로는 쓰지 않아요. be composed of·be made up of는 be동사를 꼭 넣어요.",
+   exTv:"The team consists of five members.", exPv:"The team is composed of five members."}
+];
+
+let synMode = "view";
+let synBlind = false;
+let synChoiceCount = 0;
+let synQuiz = null;
+let synMatch = null;
+let synEditId = null;
+let synManageMsg = null;
+let synBulkMsg = null;
+let synBulkText = "";
+
+function normalizeSynPair(x) {
+  return {
+    id: String(x.id || ""),
+    kind: x.kind === "set" ? "set" : "tv",
+    tv: String(x.tv),
+    pv: String(x.pv),
+    kr: String(x.kr),
+    point: x.point ? String(x.point) : "",
+    exTv: x.exTv ? String(x.exTv) : "",
+    exPv: x.exPv ? String(x.exPv) : ""
+  };
+}
+function getSynPairs() {
+  const arr = loadJSON(SYN_KEY, []);
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(x => x && typeof x === "object" && x.tv && x.pv && x.kr).map(normalizeSynPair);
+}
+function saveSynPairs(list) { saveJSON(SYN_KEY, list); }
+function getSynHistory() {
+  const h = loadJSON(SYN_HISTORY_KEY, []);
+  return Array.isArray(h) ? h : [];
+}
+function saveSynHistory(rec) {
+  const h = getSynHistory();
+  h.unshift(rec);
+  saveJSON(SYN_HISTORY_KEY, h.slice(0, 30));
+}
+function initSynSeed() {
+  if (localStorage.getItem(SYN_SEED_FLAG) === "1") return;
+  if (localStorage.getItem(SYN_KEY) === null) {
+    saveJSON(SYN_KEY, SYN_SEED.map(x => Object.assign({}, x)));
+  }
+  localStorage.setItem(SYN_SEED_FLAG, "1");
+}
+function splitExp(s) {
+  return String(s || "").split("/").map(x => x.trim()).filter(Boolean);
+}
+function synMembers(p) { return splitExp(p.tv).concat(splitExp(p.pv)); }
+function pickOneSync(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function newSynId(pairs) {
+  const used = new Set(pairs.map(p => p.id));
+  let id;
+  do {
+    id = "sy" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  } while (used.has(id));
+  return id;
+}
+
+// ---- 보기·관리용 HTML 조각 ----
+function synMembersHtml(expr) {
+  return splitExp(expr).map(v => `<span class="syn-member">${escapeHtml(v)}${speakBtnHtml(v, "발음 듣기", true)}</span>`).join('<span class="syn-member-eq">/</span>');
+}
+function synExpressionLineHtml(p) {
+  if (p.kind === "set") {
+    const all = synMembers(p);
+    return all.map((v, i) => `${i ? '<span class="syn-member-eq">=</span>' : ""}<span class="syn-member${i === 0 ? " rep" : ""}">${escapeHtml(v)}${speakBtnHtml(v, "발음 듣기", true)}</span>`).join(" ");
+  }
+  return `${synMembersHtml(p.tv)}<span class="syn-member-eq">=</span>${synMembersHtml(p.pv)}`;
+}
+function synExamplesHtml(p, extraCls) {
+  const cls = "syn-ex" + (extraCls ? " " + extraCls : "");
+  const rows = [];
+  if (p.exTv) rows.push(`<div class="syn-ex-row"><div class="${cls}"><b>${escapeHtml(p.tv)}</b> ${escapeHtml(p.exTv)}</div>${speakBtnHtml(p.exTv, "예문 듣기", true)}</div>`);
+  if (p.exPv) rows.push(`<div class="syn-ex-row"><div class="${cls}"><b>${escapeHtml(p.pv)}</b> ${escapeHtml(p.exPv)}</div>${speakBtnHtml(p.exPv, "예문 듣기", true)}</div>`);
+  if (!rows.length) return "";
+  return `<div style="margin-top:4px;">${rows.join("")}</div>`;
+}
+function synViewCardHtml(p, noBlind) {
+  const h = (synBlind && !noBlind) ? " hidden-syn" : "";
+  let cmp = "";
+  if (p.kind === "set") {
+    const all = synMembers(p);
+    cmp = `<div><span class="syn-tag set">같은 뜻 표현 세트 · ${all.length}개</span><div class="syn-members" style="margin-top:6px;">${synExpressionLineHtml(p)}</div></div>`;
+  } else {
+    cmp = `<div class="syn-pair">
+        <div class="syn-side">
+          <span class="syn-tag tv">전치사 X · 타동사</span>
+          <div class="syn-members">${synMembersHtml(p.tv)}</div>
+        </div>
+        <div class="syn-eq">=</div>
+        <div class="syn-side">
+          <span class="syn-tag pv">전치사 O · 자동사+전치사</span>
+          <div class="syn-members">${synMembersHtml(p.pv)}</div>
+        </div>
+      </div>`;
+  }
+  return `<div class="syn-card">
+    ${cmp}
+    <div class="syn-kr${h}">${escapeHtml(p.kr)}</div>
+    ${p.point ? `<div class="syn-point${h}">💡 ${escapeHtml(p.point)}</div>` : ""}
+    ${synExamplesHtml(p, h.trim())}
+  </div>`;
+}
+
+function renderSynViewHtml(pairs) {
+  const hist = getSynHistory();
+  const listHtml = pairs.length
+    ? pairs.map(p => synViewCardHtml(p)).join("")
+    : `<div class="empty-state">같은 뜻 짝이 없어요.<br>[➕ 추가·관리]에서 첫 세트를 추가해 보세요.</div>`;
+  const histHtml = hist.length ? `
+    <div class="section-head" style="margin-top:18px;">
+      <span class="section-title">🕒 최근 같은 뜻 찾기 기록</span>
+      <span class="section-note">${hist.length}건</span>
+    </div>
+    ${hist.slice(0, 10).map(h => `
+      <div class="word-item">
+        <div class="word-item-top">
+          <span class="word-en" style="font-size:15px;">${escapeHtml(h.title)} · <span style="color:${h.passed ? 'var(--green)' : 'var(--red)'}">${h.score}점 (${h.passed ? 'PASS' : '재도전'})</span></span>
+          <span class="word-id">${escapeHtml(h.date)}</span>
+        </div>
+        <div class="word-ex">${escapeHtml(h.modeLabel)} · ${h.modeLabel === "짝 맞추기" ? `${h.total}쌍 모두 찾음 · 실수 ${h.mistakes || 0}번` : `${h.correct}/${h.total}개 정답`}</div>
+      </div>`).join("")}` : "";
+  return `
+    <div class="panel-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">🔁 같은 뜻 찾기</span>
+        <span class="section-note">총 ${pairs.length}세트</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55; margin-bottom:8px;">비슷한 의미를 가지고 있지만 동사의 성격이 다른 짝이에요. <b style="color:var(--brand);">전치사 없이 목적어를 바로 받는 타동사</b> ↔ <b style="color:var(--amber);">전치사가 필요한 자동사+전치사</b>를 비교하며 외워요. due to·consist of처럼 여러 표현이 한 세트인 유의어도 함께 모았어요.</div>
+      <div class="syn-legend">
+        <span class="syn-tag tv">전치사 X · 타동사</span>
+        <span class="syn-tag pv">전치사 O · 자동사+전치사</span>
+        <span class="syn-tag set">같은 뜻 표현 세트</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="study-count" style="margin-bottom:0;">📖 보기 ${pairs.length}세트 · 🔊 를 누르면 발음이 나와요</span>
+      <button type="button" class="btn btn-secondary sm" data-syn-act="toggle-blind">${synBlind ? "뜻 모두 보기" : "뜻 가리기"}</button>
+    </div>
+    ${listHtml}
+    ${histHtml}`;
+}
+
+function renderSynChoiceHomeHtml(pairs) {
+  const ok = pairs.length >= 2;
+  const opts = [pairs.length, pairs.length * 2];
+  const cur = opts.indexOf(synChoiceCount) >= 0 ? synChoiceCount : pairs.length;
+  synChoiceCount = cur;
+  return `
+    <div class="start-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">🎯 4지선다 · 같은 뜻 찾기</span>
+        <span class="section-note">총 ${pairs.length}세트</span>
+      </div>
+      <div class="opt-label">문항 수</div>
+      <div class="seg-row">
+        <button type="button" class="seg-btn${cur === opts[0] ? " active" : ""}" data-syn-act="choice-count" data-count="${opts[0]}">${opts[0]}문제 (한 바퀴)</button>
+        <button type="button" class="seg-btn${cur === opts[1] ? " active" : ""}" data-syn-act="choice-count" data-count="${opts[1]}">${opts[1]}문제 (양방향)</button>
+      </div>
+      <div class="start-note${ok ? "" : " warn"}">${ok ? "한쪽 표현(또는 세트 안의 한 표현)을 보여 주면 같은 뜻의 다른 표현을 4개 보기에서 고르는 문제예요. 양방향으로 출제되고, 틀리면 정답과 전치사 유무 포인트를 바로 보여줘요." : "같은 뜻 짝이 2개 이상 있어야 4지선다를 풀 수 있어요. [➕ 추가·관리]에서 짝을 더해 주세요."}</div>
+      <button type="button" class="btn btn-primary btn-big" data-syn-act="start-choice"${ok ? "" : " disabled"}>🎯 4지선다 시작</button>
+    </div>`;
+}
+
+function renderSynSpellHomeHtml(pairs) {
+  const ok = pairs.length >= 1;
+  return `
+    <div class="start-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">✍️ 직접 쓰기 · 같은 뜻 표현</span>
+        <span class="section-note">${pairs.length}문제</span>
+      </div>
+      <div class="start-note${ok ? "" : " warn"}" style="margin-top:0;">${ok ? "한쪽 표현과 뜻을 보고, 같은 뜻의 다른 표현을 직접 써 보는 문제예요. 한 세트 안의 다른 표현 중 하나만 써도 정답으로 인정돼요." : "같은 뜻 짝이 없어요. [➕ 추가·관리]에서 짝을 추가해 주세요."}</div>
+      <button type="button" class="btn btn-primary btn-big" data-syn-act="start-spell"${ok ? "" : " disabled"}>✍️ 직접 쓰기 시작</button>
+    </div>`;
+}
+
+function chunkSynPairs(pairs) {
+  const n = pairs.length;
+  if (!n) return [];
+  const boardCount = Math.max(1, Math.ceil(n / 6));
+  const size = Math.ceil(n / boardCount);
+  const boards = [];
+  for (let i = 0; i < n; i += size) boards.push(pairs.slice(i, i + size));
+  return boards;
+}
+
+function renderSynMatchHomeHtml(pairs) {
+  const ok = pairs.length >= 2;
+  const nBoards = chunkSynPairs(pairs).length;
+  return `
+    <div class="start-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">🔗 짝 맞추기</span>
+        <span class="section-note">${pairs.length}쌍</span>
+      </div>
+      <div class="start-note${ok ? "" : " warn"}" style="margin-top:0;">${ok ? `왼쪽 표현과 같은 뜻의 오른쪽 표현을 차례로 눌러 짝지어요. ${pairs.length}쌍을 ${nBoards}개 보드로 나눠서 풀어요.` : "짝이 2개 이상 있어야 짝 맞추기를 할 수 있어요. [➕ 추가·관리]에서 짝을 더해 주세요."}</div>
+      <button type="button" class="btn btn-primary btn-big" data-syn-act="start-match"${ok ? "" : " disabled"}>🔗 짝 맞추기 시작</button>
+    </div>`;
+}
+
+function renderSynManageHtml(pairs) {
+  const ed = synEditId ? pairs.find(p => p.id === synEditId) : null;
+  if (synEditId && !ed) synEditId = null;
+  const kind = ed ? ed.kind : "tv";
+  const v = x => escapeHtml(x || "");
+  const mg = `<div class="form-status${synManageMsg ? " show " + (synManageMsg.ok ? "ok" : "err") : ""}" id="synFormStatus">${synManageMsg ? escapeHtml(synManageMsg.text) : ""}</div>`;
+  const bg = `<div class="form-status${synBulkMsg ? " show " + (synBulkMsg.ok ? "ok" : "err") : ""}" id="synBulkStatus">${synBulkMsg ? escapeHtml(synBulkMsg.text) : ""}</div>`;
+  const listHtml = pairs.length
+    ? pairs.map(synManageItemHtml).join("")
+    : `<div class="empty-state">같은 뜻 짝이 없어요.<br>위에서 첫 세트를 추가해 보세요!</div>`;
+  return `
+    <div class="panel-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">${ed ? "✏️ 같은 뜻 짝 수정" : "➕ 같은 뜻 짝 추가"}</span>
+        <span class="section-note">왼쪽·오른쪽·뜻은 필수</span>
+      </div>
+      <div class="form-grid">
+        <select class="form-input" id="synKind">
+          <option value="tv"${kind === "tv" ? " selected" : ""}>타동사 ↔ 자동사+전치사 (예: discuss = talk about)</option>
+          <option value="set"${kind === "set" ? " selected" : ""}>같은 뜻 표현 세트 (예: due to = owing to / because of)</option>
+        </select>
+        <input class="form-input" id="synTv" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="왼쪽 · 대표 표현 (필수) · 예: discuss, due to" value="${v(ed && ed.tv)}">
+        <input class="form-input" id="synPv" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="오른쪽 · 같은 뜻 표현 (필수, 여러 개는 / 로) · 예: talk over / talk about" value="${v(ed && ed.pv)}">
+        <input class="form-input" id="synKr" type="text" autocomplete="off" placeholder="뜻 (필수) · 예: ~에 대해 논의하다" value="${v(ed && ed.kr)}">
+        <input class="form-input" id="synPoint" type="text" autocomplete="off" placeholder="전치사 유무 포인트 (선택)" value="${v(ed && ed.point)}">
+        <input class="form-input" id="synExTv" type="text" autocomplete="off" placeholder="왼쪽 예문 (선택)" value="${v(ed && ed.exTv)}">
+        <input class="form-input" id="synExPv" type="text" autocomplete="off" placeholder="오른쪽 예문 (선택)" value="${v(ed && ed.exPv)}">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" data-syn-act="save-pair">${ed ? "수정 저장" : "추가하기"}</button>
+        ${ed ? '<button type="button" class="btn btn-secondary" data-syn-act="cancel-edit">취소</button>' : ""}
+      </div>
+      ${mg}
+    </div>
+    <div class="panel-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">📋 여러 줄 한꺼번에 추가</span>
+        <span class="section-note">붙여넣기 지원</span>
+      </div>
+      <textarea class="bulk-textarea" id="synBulkInput" placeholder="한 줄에 한 세트씩 붙여넣으세요.&#10;discuss = talk over / talk about - ~에 대해 논의하다&#10;due to = owing to / because of - ~때문에&#10;oppose | object to | ~에 반대하다">${escapeHtml(synBulkText)}</textarea>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" data-syn-act="bulk-add">한꺼번에 추가</button>
+        <button type="button" class="btn btn-secondary" data-syn-act="bulk-clear">지우기</button>
+      </div>
+      ${bg}
+    </div>
+    <div class="section-head">
+      <span class="section-title">📚 같은 뜻 짝 <span style="color:var(--ink-muted); font-size:12.5px; font-weight:700;">(총 ${pairs.length}세트)</span></span>
+    </div>
+    <div id="synManageList">${listHtml}</div>`;
+}
+
+function synManageItemHtml(p) {
+  return `
+    <div class="word-item">
+      <div class="word-item-top">
+        <span class="syn-tag ${p.kind === "set" ? "set" : "tv"}">${p.kind === "set" ? "같은 뜻 표현 세트" : "타동사 ↔ 자동사+전치사"}</span>
+        <span class="word-id">${escapeHtml(p.id)}</span>
+      </div>
+      <div class="syn-members" style="margin-top:6px;">${synExpressionLineHtml(p)}</div>
+      <div class="word-kr">${escapeHtml(p.kr)}</div>
+      ${p.point ? `<div class="word-note">💡 ${escapeHtml(p.point)}</div>` : ""}
+      ${synExamplesHtml(p, "")}
+      <div class="word-item-actions">
+        <button type="button" class="btn btn-outline sm" data-syn-act="edit-pair" data-pid="${escapeHtml(p.id)}">✏️ 수정</button>
+        <button type="button" class="btn btn-outline sm danger" data-syn-act="del-pair" data-pid="${escapeHtml(p.id)}">🗑 삭제</button>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// 같은 뜻 찾기 — 문제 만들기
+// ============================================================
+function synDirInfo(pair, sideIdx) {
+  if (!pair) return "";
+  if (pair.kind === "set") return "같은 뜻 표현 찾기";
+  return sideIdx === 0 ? "타동사 → 전치사 표현" : "전치사 표현 → 타동사";
+}
+
+function buildSynQuestionSet(pairs, count, pairIds) {
+  const pool = (pairIds && pairIds.length ? pairs.filter(p => pairIds.indexOf(p.id) >= 0) : pairs.slice())
+    .filter(p => synMembers(p).length >= 1);
+  if (!pool.length) return [];
+  const wanted = count && count > 0 ? Math.min(count, 200) : pool.length;
+  const variantsByPair = {};
+  pool.forEach(p => {
+    let vs;
+    if (p.kind === "set") {
+      const all = synMembers(p);
+      vs = all.map(m => ({ prompt: m, promptSide: -1, ansMembers: all.filter(x => x !== m) }));
+    } else {
+      const A = splitExp(p.tv), B = splitExp(p.pv);
+      vs = [];
+      A.forEach(m => vs.push({ prompt: m, promptSide: 0, ansMembers: B.slice() }));
+      B.forEach(m => vs.push({ prompt: m, promptSide: 1, ansMembers: A.slice() }));
+    }
+    variantsByPair[p.id] = shuffle(vs);
+  });
+  const out = [];
+  let pass = 0;
+  while (out.length < wanted && pass < 20) {
+    const order = shuffle(pool);
+    order.forEach(p => {
+      if (out.length >= wanted) return;
+      const vs = variantsByPair[p.id];
+      if (!vs || !vs.length) return;
+      const v = vs[pass % vs.length];
+      out.push({ pairId: p.id, prompt: v.prompt, promptSide: v.promptSide, ansMembers: v.ansMembers.slice() });
+    });
+    pass++;
+  }
+  return out.slice(0, wanted);
+}
+
+function buildSynChoiceQuestions(pairs, count, pairIds) {
+  const base = buildSynQuestionSet(pairs, count, pairIds);
+  return base.map(q => {
+    const pair = pairs.find(p => p.id === q.pairId);
+    q.answerText = q.ansMembers.join(" / ");
+    q.dirLabel = synDirInfo(pair, q.promptSide);
+    const opts = [{ pid: pair.id, text: q.answerText }];
+    const seen = {};
+    seen[normalizeSpell(q.answerText)] = true;
+    seen[normalizeSpell(q.prompt)] = true;
+    const others = shuffle(pairs.filter(p => p.id !== pair.id));
+    for (let i = 0; i < others.length && opts.length < 4; i++) {
+      const cands = shuffle([others[i].tv, others[i].pv]);
+      for (let j = 0; j < cands.length; j++) {
+        const key = normalizeSpell(cands[j]);
+        if (!key || seen[key]) continue;
+        seen[key] = true;
+        opts.push({ pid: others[i].id, text: cands[j] });
+        break;
+      }
+    }
+    q.options = shuffle(opts);
+    return q;
+  });
+}
+
+function buildSynSpellQuestions(pairs, count, pairIds) {
+  const base = buildSynQuestionSet(pairs, count, pairIds);
+  return base.map(q => {
+    const pair = pairs.find(p => p.id === q.pairId);
+    q.answerText = q.ansMembers.join(" / ");
+    q.dirLabel = synDirInfo(pair, q.promptSide);
+    return q;
+  });
+}
+
+function isSynSpellCorrect(input, members) {
+  const typed = normalizeSpell(input);
+  if (!typed) return false;
+  return (members || []).some(m => wordVariants(m).some(v => normalizeSpell(v) === typed || flexibleExpressionMatch(typed, v)));
+}
+function synSpellHint(q) {
+  const first = String((q.ansMembers && q.ansMembers[0]) || "");
+  return first.split(/\s+/).filter(Boolean).map(t => t[0] + "_".repeat(Math.max(1, t.length - 1))).join(" ");
+}
+
+// ---- 퀴즈 진행 ----
+function startSynQuiz(mode, opts) {
+  opts = opts || {};
+  const pairs = getSynPairs();
+  const pool = opts.pairIds && opts.pairIds.length ? pairs.filter(p => opts.pairIds.indexOf(p.id) >= 0) : pairs.slice();
+  if (!pool.length) return;
+  let useMode = mode === "spell" ? "spell" : "choice";
+  if (useMode === "choice" && pool.length < 2) useMode = "spell";
+  const pairIds = pool.map(p => p.id);
+  const count = opts.count && opts.count > 0 ? opts.count : pool.length;
+  const questions = useMode === "choice"
+    ? buildSynChoiceQuestions(pairs, count, pairIds)
+    : buildSynSpellQuestions(pairs, count, pairIds);
+  if (!questions.length) return;
+  synMatch = null;
+  synQuiz = {
+    mode: useMode,
+    modeLabel: useMode === "choice" ? "4지선다 같은 뜻 찾기" : "직접 쓰기(스펠링)",
+    questions,
+    index: 0,
+    correctCount: 0,
+    wrongIds: [],
+    answered: false,
+    finished: false,
+    saved: false,
+    score: 0,
+    passed: false,
+    poolIds: pairIds,
+    baseCount: count
+  };
+  renderSynonym();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function answerSynChoice(pid) {
+  const s = synQuiz;
+  if (!s || s.answered || s.finished) return;
+  const q = s.questions[s.index];
+  if (!q.options) return;
+  const opt = q.options.find(o => o.pid === pid);
+  if (!opt) return;
+  q.userPid = pid;
+  q.userText = opt.text;
+  q.correct = pid === q.pairId;
+  s.answered = true;
+  if (q.correct) s.correctCount++;
+  else if (s.wrongIds.indexOf(q.pairId) < 0) s.wrongIds.push(q.pairId);
+  renderSynonym();
+}
+
+function submitSynSpell() {
+  const s = synQuiz;
+  if (!s || s.answered || s.finished) return;
+  const inp = document.getElementById("synSpellInput");
+  const raw = inp ? String(inp.value || "") : "";
+  if (!raw.trim()) { if (inp && inp.focus) inp.focus(); return; }
+  const q = s.questions[s.index];
+  q.userText = raw.trim();
+  q.correct = isSynSpellCorrect(raw, q.ansMembers);
+  s.answered = true;
+  if (q.correct) s.correctCount++;
+  else if (s.wrongIds.indexOf(q.pairId) < 0) s.wrongIds.push(q.pairId);
+  renderSynonym();
+}
+
+function hintSynSpell() {
+  const s = synQuiz;
+  if (!s || s.answered || s.finished) return;
+  s.questions[s.index].hintUsed = true;
+  renderSynonym();
+}
+
+function nextSynQuestion() {
+  const s = synQuiz;
+  if (!s || s.finished) return;
+  s.index++;
+  s.answered = false;
+  if (s.index >= s.questions.length) finishSynQuiz();
+  renderSynonym();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function finishSynQuiz() {
+  const s = synQuiz;
+  if (!s || s.saved) return;
+  const total = s.questions.length;
+  const score = total ? Math.round((s.correctCount / total) * 100) : 0;
+  s.score = score;
+  s.passed = score >= PASS_SCORE;
+  s.saved = true;
+  s.finished = true;
+  saveSynHistory({
+    title: "🔁 같은 뜻 찾기 " + total + "문제",
+    modeLabel: s.mode === "choice" ? "4지선다 같은 뜻 찾기" : "직접 쓰기(스펠링)",
+    score,
+    correct: s.correctCount,
+    total,
+    passed: s.passed,
+    date: formatDateNow()
+  });
+}
+
+function synFeedbackHtml(isCorrect, pair, q) {
+  if (!pair) return "";
+  const parts = [];
+  parts.push(`<div class="feedback-head">${isCorrect ? "⭕ 정답!" : "❌ 오답! 정답은 " + escapeHtml(q.answerText)}</div>`);
+  parts.push(`<div class="feedback-detail">`);
+  if (!isCorrect && q.userText) {
+    let extra = "";
+    if (q.userPid) {
+      const chosen = getSynPairs().find(p => p.id === q.userPid);
+      if (chosen) extra = ` <span style="color:var(--ink-muted);">(${escapeHtml(chosen.kr)})</span>`;
+    }
+    parts.push(`<div>${q.userPid ? "고른 답" : "쓰신 답"}: <span style="text-decoration:line-through;">${escapeHtml(q.userText)}</span>${extra}</div>`);
+  }
+  parts.push(`<div class="syn-members" style="margin-top:4px;">${synExpressionLineHtml(pair)}</div>`);
+  parts.push(`<div style="font-weight:800; color:var(--brand);">${escapeHtml(pair.kr)}</div>`);
+  if (q.ansMembers && q.ansMembers.length > 1) {
+    parts.push(`<div style="font-size:12px; color:var(--ink-muted);">${synQuiz && synQuiz.mode === "spell" ? "정답 인정" : "같은 뜻 표현"}: ${escapeHtml(q.ansMembers.join(" / "))}</div>`);
+  }
+  if (pair.point) parts.push(`<div class="syn-point">💡 ${escapeHtml(pair.point)}</div>`);
+  const ex = synExamplesHtml(pair, "");
+  if (ex) parts.push(ex);
+  parts.push(`</div>`);
+  return `<div class="feedback-box show ${isCorrect ? "ok" : "no"}">${parts.join("")}</div>`;
+}
+
+function synQuizResultHtml(s) {
+  const pairs = getSynPairs();
+  const wrongPairs = s.wrongIds.map(id => pairs.find(p => p.id === id)).filter(Boolean);
+  const total = s.questions.length;
+  const score = s.score != null ? s.score : (total ? Math.round((s.correctCount / total) * 100) : 0);
+  const passed = s.passed != null ? s.passed : score >= PASS_SCORE;
+  const wrongHtml = wrongPairs.length
+    ? `<div style="text-align:left; margin-top:18px;">
+        <div class="section-head"><span class="section-title">이번에 헷갈린 짝 (${wrongPairs.length}세트)</span></div>
+        ${wrongPairs.map(p => synViewCardHtml(p, true)).join("")}
+      </div>`
+    : `<div class="empty-state" style="margin-top:16px;">틀린 짝이 하나도 없어요! 완벽해요 👏</div>`;
+  return `
+    <div class="result-box">
+      <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">🔁 같은 뜻 찾기 · ${escapeHtml(s.modeLabel)}</div>
+      <div class="result-score">${score}점</div>
+      <div class="result-stamp ${passed ? "pass" : "fail"}">${passed ? "PASS · 통과!" : "90점 미만 · 재시험"}</div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-bottom:16px;">${total}문제 중 ${s.correctCount}개 정답</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" data-syn-act="syn-home" style="flex:1;">같은 뜻으로</button>
+        ${wrongPairs.length
+          ? `<button type="button" class="btn btn-danger" data-syn-act="retry-wrong" style="flex:1.4;">틀린 것만 바로 다시</button>`
+          : `<button type="button" class="btn btn-primary" data-syn-act="retry-same" style="flex:1.4;">한 번 더 풀기</button>`}
+      </div>
+      ${wrongHtml}
+    </div>`;
+}
+
+function renderSynQuiz(root) {
+  const s = synQuiz;
+  if (s.finished) { root.innerHTML = synQuizResultHtml(s); return; }
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  const pct = Math.round((s.index / total) * 100);
+  const pair = getSynPairs().find(p => p.id === q.pairId);
+  const answered = s.answered;
+  const nextLabel = s.index + 1 >= total ? "채점 결과 보기 →" : "다음 문제 →";
+  let bodyHtml = "";
+
+  if (s.mode === "choice") {
+    const optsHtml = q.options.map((o, i) => {
+      let cls = "choice-btn";
+      if (answered) {
+        if (o.pid === q.pairId) cls += " correct";
+        else if (o.pid === q.userPid) cls += " wrong";
+      }
+      return `<button type="button" class="${cls}" data-syn-act="choice-opt" data-pid="${escapeHtml(o.pid)}"${answered ? " disabled" : ""}><span class="choice-num">${i + 1}</span><span>${escapeHtml(o.text)}</span></button>`;
+    }).join("");
+    bodyHtml = `
+      <div class="q-card">
+        <div class="q-meta"><span>🎯 4지선다 · 같은 뜻 찾기</span><span>${escapeHtml(q.dirLabel)}</span></div>
+        <div class="q-stem">“${escapeHtml(q.prompt)}”와 같은 뜻은?</div>
+        <div class="q-word-row">
+          <div class="q-word">${escapeHtml(q.prompt)}</div>
+          ${speakBtnHtml(q.prompt, "발음 듣기", false)}
+        </div>
+        <div class="choices">${optsHtml}</div>
+        ${answered ? synFeedbackHtml(q.correct, pair, q) : '<div class="feedback-box" id="synFeedback"></div>'}
+        <div id="synNextWrap" style="margin-top:12px; display:${answered ? "block" : "none"};">
+          <button type="button" class="btn btn-primary" data-syn-act="next-q" style="width:100%;">${nextLabel}</button>
+        </div>
+      </div>`;
+  } else {
+    const hint = synSpellHint(q);
+    bodyHtml = `
+      <div class="q-card">
+        <div class="q-meta"><span>✍️ 직접 쓰기 · 같은 뜻 표현</span><span>${escapeHtml(q.dirLabel)}</span></div>
+        <div class="q-stem">“${escapeHtml(q.prompt)}”와 같은 뜻을 가진 표현을 써 보세요</div>
+        <div class="q-word-row">
+          <div class="q-word">${escapeHtml(q.prompt)}</div>
+          ${speakBtnHtml(q.prompt, "발음 듣기", false)}
+        </div>
+        <div class="q-note">뜻: ${escapeHtml(pair ? pair.kr : "")}</div>
+        <div class="spell-box">
+          <input class="spell-input" id="synSpellInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${q.hintUsed ? "힌트: " + escapeHtml(hint) : "같은 뜻 표현 입력..."}" value="${escapeHtml(q.userText || "")}"${answered ? " disabled" : ""}>
+          <div class="spell-actions">
+            <button type="button" class="btn btn-secondary" data-syn-act="hint-spell"${answered ? " disabled" : ""}>첫 글자 힌트</button>
+            <button type="button" class="btn btn-primary" data-syn-act="submit-spell"${answered ? " disabled" : ""}>채점하기</button>
+          </div>
+        </div>
+        ${answered ? synFeedbackHtml(q.correct, pair, q) : '<div class="feedback-box" id="synFeedback"></div>'}
+        <div id="synNextWrap" style="margin-top:12px; display:${answered ? "block" : "none"};">
+          <button type="button" class="btn btn-primary" data-syn-act="next-q" style="width:100%;">${nextLabel}</button>
+        </div>
+      </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="quiz-header">
+      <button type="button" class="btn btn-secondary" data-syn-act="quit-quiz" style="padding:8px 12px; font-size:13px;">나가기</button>
+      <div class="quiz-prog-text">${s.mode === "choice" ? "🎯 4지선다" : "✍️ 직접 쓰기"}</div>
+      <div class="quiz-prog-text">${s.index + 1} / ${total}</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    ${bodyHtml}`;
+
+  if (s.mode === "spell" && !answered) {
+    const inp = document.getElementById("synSpellInput");
+    if (inp && inp.focus) inp.focus();
+  }
+}
+
+// ---- 짝 맞추기 ----
+function startSynMatch() {
+  const pairs = shuffle(getSynPairs());
+  if (pairs.length < 2) { showSpeakToast("짝이 2개 이상 있어야 짝 맞추기를 할 수 있어요."); return; }
+  const boards = chunkSynPairs(pairs).map(list => ({
+    pairs: list.map(p => p.id),
+    left: shuffle(list.map(p => ({ pid: p.id, text: p.tv }))),
+    right: shuffle(list.map(p => ({ pid: p.id, text: p.pv })))
+  }));
+  synQuiz = null;
+  synMatch = {
+    boards,
+    bi: 0,
+    matched: {},
+    sel: null,
+    mistakes: 0,
+    matchedCount: 0,
+    totalPairs: pairs.length,
+    locked: false,
+    done: false,
+    saved: false,
+    score: 0,
+    passed: false
+  };
+  renderSynonym();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function synMatchBtnHtml(it, side) {
+  const m = synMatch;
+  const done = !!m.matched[it.pid];
+  const sel = m.sel && m.sel.pid === it.pid && m.sel.side === side;
+  return `<button type="button" class="match-item ${side === "L" ? "left" : "right"}${done ? " done" : ""}${sel ? " sel" : ""}" data-syn-act="match" data-side="${side}" data-pid="${escapeHtml(it.pid)}"${done ? " disabled" : ""}>${escapeHtml(it.text)}</button>`;
+}
+
+function renderSynMatch(root) {
+  const m = synMatch;
+  if (!m) return;
+  if (m.done) {
+    root.innerHTML = `
+      <div class="result-box">
+        <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">🔁 같은 뜻 찾기 · 짝 맞추기</div>
+        <div class="result-score">${m.score}점</div>
+        <div class="result-stamp ${m.passed ? "pass" : "fail"}">${m.passed ? "PASS · 통과!" : "90점 미만 · 재도전"}</div>
+        <div style="font-size:14px; color:var(--ink-muted); margin-bottom:16px;">${m.totalPairs}쌍 모두 찾음 · 실수 ${m.mistakes}번</div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary" data-syn-act="syn-home" style="flex:1;">같은 뜻으로</button>
+          <button type="button" class="btn btn-primary" data-syn-act="match-restart" style="flex:1.4;">한 번 더 하기</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const board = m.boards[m.bi];
+  const boardDone = board.pairs.every(pid => m.matched[pid]);
+  const pct = m.totalPairs ? Math.round((m.matchedCount / m.totalPairs) * 100) : 0;
+  root.innerHTML = `
+    <div class="quiz-header">
+      <button type="button" class="btn btn-secondary" data-syn-act="quit-match" style="padding:8px 12px; font-size:13px;">나가기</button>
+      <div class="quiz-prog-text">🔗 짝 맞추기</div>
+      <div class="quiz-prog-text">보드 ${m.bi + 1} / ${m.boards.length}</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div class="start-note" style="margin-top:0;">왼쪽 표현을 누르고, 같은 뜻의 오른쪽 표현을 눌러 짝지으세요. · 실수 ${m.mistakes}번</div>
+    <div class="match-grid">
+      <div class="match-col">${board.left.map(it => synMatchBtnHtml(it, "L")).join("")}</div>
+      <div class="match-col">${board.right.map(it => synMatchBtnHtml(it, "R")).join("")}</div>
+    </div>
+    ${boardDone ? `<div class="result-box" style="margin-top:14px; padding:16px;">
+      <div style="font-weight:800; font-size:15px;">🎉 이 보드 완료!</div>
+      <button type="button" class="btn btn-primary btn-big" data-syn-act="${m.bi + 1 >= m.boards.length ? "match-finish" : "match-next"}" style="margin-top:10px;">${m.bi + 1 >= m.boards.length ? "결과 보기" : "다음 보드 →"}</button>
+    </div>` : ""}`;
+}
+
+function handleSynMatchClick(el) {
+  const m = synMatch;
+  if (!m || m.locked || m.done) return;
+  const pid = el.getAttribute("data-pid");
+  const side = el.getAttribute("data-side");
+  if (!pid || !side || m.matched[pid]) return;
+  if (!m.sel) { m.sel = { pid, side }; renderSynonym(); return; }
+  if (m.sel.side === side) {
+    m.sel = (m.sel.pid === pid) ? null : { pid, side };
+    renderSynonym();
+    return;
+  }
+  if (m.sel.pid === pid) {
+    m.matched[pid] = true;
+    m.matchedCount++;
+    m.sel = null;
+    renderSynonym();
+    return;
+  }
+  m.mistakes++;
+  m.locked = true;
+  const prev = m.sel;
+  const root = document.getElementById("synRoot");
+  if (root && root.querySelectorAll) {
+    const btns = root.querySelectorAll(".match-item");
+    Array.prototype.forEach.call(btns, b => {
+      const bp = b.getAttribute("data-pid");
+      const bs = b.getAttribute("data-side");
+      if ((bp === prev.pid && bs === prev.side) || (bp === pid && bs === side)) {
+        b.classList.add("bad");
+        b.classList.remove("sel");
+      }
+    });
+  }
+  setTimeout(() => {
+    m.locked = false;
+    m.sel = null;
+    if (synMatch === m) renderSynonym();
+  }, 700);
+}
+
+function finishSynMatch() {
+  const m = synMatch;
+  if (!m) return;
+  m.done = true;
+  if (!m.saved) {
+    m.saved = true;
+    m.score = Math.max(0, 100 - m.mistakes * 10);
+    m.passed = m.score >= PASS_SCORE;
+    saveSynHistory({
+      title: "🔁 같은 뜻 찾기 짝 맞추기",
+      modeLabel: "짝 맞추기",
+      score: m.score,
+      correct: m.totalPairs,
+      total: m.totalPairs,
+      mistakes: m.mistakes,
+      passed: m.passed,
+      date: formatDateNow()
+    });
+  }
+  renderSynonym();
+}
+
+// ---- 직접 추가·수정·삭제 ----
+function synFieldVal(id) {
+  const el = document.getElementById(id);
+  return el && el.value != null ? String(el.value).trim() : "";
+}
+function showSynFormStatus(id, msg, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "form-status show " + (ok ? "ok" : "err");
+}
+function synSavePair() {
+  const tv = synFieldVal("synTv"), pv = synFieldVal("synPv"), kr = synFieldVal("synKr");
+  const kind = synFieldVal("synKind") === "set" ? "set" : "tv";
+  const point = synFieldVal("synPoint"), exTv = synFieldVal("synExTv"), exPv = synFieldVal("synExPv");
+  if (!tv || !pv || !kr) {
+    showSynFormStatus("synFormStatus", "왼쪽 표현·오른쪽 표현·뜻은 꼭 입력해 주세요.", false);
+    return;
+  }
+  if (!/[A-Za-z]/.test(tv) || !/[A-Za-z]/.test(pv)) {
+    showSynFormStatus("synFormStatus", "영어 표현을 넣어 주세요. (예: discuss = talk over / talk about)", false);
+    return;
+  }
+  const pairs = getSynPairs();
+  if (synEditId) {
+    const t = pairs.find(x => x.id === synEditId);
+    if (!t) {
+      synEditId = null;
+      showSynFormStatus("synFormStatus", "수정하려던 짝을 찾지 못했어요.", false);
+      return;
+    }
+    Object.assign(t, { kind, tv, pv, kr, point, exTv, exPv });
+    saveSynPairs(pairs);
+    synEditId = null;
+    synManageMsg = { text: `'${tv} = ${pv}' 짝을 수정했어요.`, ok: true };
+    synBulkMsg = null;
+  } else {
+    pairs.push({ id: newSynId(pairs), kind, tv, pv, kr, point, exTv, exPv });
+    saveSynPairs(pairs);
+    synManageMsg = { text: `'${tv} = ${pv}' 짝을 추가했어요! (총 ${pairs.length}세트)`, ok: true };
+    synBulkMsg = null;
+  }
+  renderSynonym();
+}
+function synDeletePair(id) {
+  const pairs = getSynPairs();
+  const item = pairs.find(p => p.id === id);
+  if (!item) return;
+  askConfirm("같은 뜻 짝을 삭제할까요?", `"${item.tv} = ${item.pv}" 짝을 지웁니다.`, () => {
+    const next = getSynPairs().filter(p => p.id !== id);
+    saveSynPairs(next);
+    if (synEditId === id) synEditId = null;
+    synManageMsg = { text: `'${item.tv}' 짝을 삭제했어요. (남은 세트 ${next.length}세트)`, ok: true };
+    synBulkMsg = null;
+    renderSynonym();
+  });
+}
+function parseSynLine(line) {
+  let s = String(line || "").replace(/\u00a0/g, " ").trim();
+  if (!s) return null;
+  if (/^(#|\/\/)/.test(s)) return null;
+  s = s.replace(/^[\-•*·]+\s*/, "").replace(/^\d+\s*[.)]\s*/, "");
+  if (!s) return null;
+  let tv = "", pv = "", kr = "", point = "", exTv = "", exPv = "";
+  if (/[\t|｜]/.test(s)) {
+    const cols = s.split(/[\t|｜]/).map(x => x.trim());
+    if (cols.length < 3) return null;
+    tv = cols[0]; pv = cols[1]; kr = cols[2] || ""; point = cols[3] || ""; exTv = cols[4] || ""; exPv = cols[5] || "";
+  } else {
+    const eq = s.indexOf("=");
+    if (eq < 0) return null;
+    tv = s.slice(0, eq).trim();
+    const rest = s.slice(eq + 1).trim();
+    const idx = rest.search(/[가-힣~]/);
+    if (idx < 0) return null;
+    pv = rest.slice(0, idx).replace(/[\s\-–—:：,]+$/, "").trim();
+    kr = rest.slice(idx).replace(/^[\-–—:：\s]+/, "").trim();
+  }
+  if (!tv || !pv || !kr) return null;
+  if (!/[A-Za-z]/.test(tv) || !/[A-Za-z]/.test(pv)) return null;
+  return { kind: "tv", tv, pv, kr, point, exTv, exPv };
+}
+function synBulkAdd() {
+  const text = synBulkText || "";
+  const lines = text.split(/\r?\n/);
+  const pairs = getSynPairs();
+  const haveKey = new Set(pairs.map(p => normalizeSpell(p.tv) + "|" + normalizeSpell(p.pv)));
+  let added = 0, skipped = 0, dup = 0;
+  lines.forEach(line => {
+    if (!line.trim()) return;
+    const p = parseSynLine(line);
+    if (!p) { skipped++; return; }
+    const key = normalizeSpell(p.tv) + "|" + normalizeSpell(p.pv);
+    if (haveKey.has(key)) { dup++; return; }
+    haveKey.add(key);
+    pairs.push({ id: newSynId(pairs), kind: p.kind, tv: p.tv, pv: p.pv, kr: p.kr, point: p.point, exTv: p.exTv, exPv: p.exPv });
+    added++;
+  });
+  if (!added) {
+    showSynFormStatus("synBulkStatus", dup ? "이미 있는 짝이에요." : "추가할 짝을 찾지 못했어요. '왼쪽 = 오른쪽 - 뜻' 형식으로 한 줄에 하나씩 입력해 주세요.", false);
+    return;
+  }
+  saveSynPairs(pairs);
+  synBulkText = "";
+  synManageMsg = null;
+  synBulkMsg = { text: `✅ ${added}세트를 한꺼번에 추가했어요!${dup ? ` · 중복 ${dup}줄 건너뜀` : ""}${skipped ? ` · 형식이 맞지 않아 건너뜀 ${skipped}줄` : ""}`, ok: true };
+  renderSynonym();
+}
+
+// ---- 화면 그리기 ----
+function renderSynonym() {
+  const root = document.getElementById("synRoot");
+  if (!root) return;
+  if (synQuiz) { renderSynQuiz(root); return; }
+  if (synMatch) { renderSynMatch(root); return; }
+  const pairs = getSynPairs();
+  let html = `<div class="syn-subnav">${SYN_MODES.map(m => `<button type="button" class="chip${synMode === m.key ? " active" : ""}" data-syn-act="mode" data-mode="${m.key}">${m.label}</button>`).join("")}</div>`;
+  if (synMode === "choice") html += renderSynChoiceHomeHtml(pairs);
+  else if (synMode === "spell") html += renderSynSpellHomeHtml(pairs);
+  else if (synMode === "match") html += renderSynMatchHomeHtml(pairs);
+  else if (synMode === "manage") html += renderSynManageHtml(pairs);
+  else html += renderSynViewHtml(pairs);
+  root.innerHTML = html;
+}
+
+function handleSynAction(act, el) {
+  if (!act) return;
+  if (act === "mode") {
+    synMode = el.getAttribute("data-mode") || "view";
+    synEditId = null;
+    synManageMsg = null;
+    synBulkMsg = null;
+    synBulkText = "";
+    renderSynonym();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return;
+  }
+  if (act === "toggle-blind") { synBlind = !synBlind; renderSynonym(); return; }
+  if (act === "choice-count") { synChoiceCount = Number(el.getAttribute("data-count")) || 0; renderSynonym(); return; }
+  if (act === "start-choice") { startSynQuiz("choice", { count: synChoiceCount }); return; }
+  if (act === "start-spell") { startSynQuiz("spell", {}); return; }
+  if (act === "start-match") { startSynMatch(); return; }
+  if (act === "choice-opt") { answerSynChoice(el.getAttribute("data-pid")); return; }
+  if (act === "next-q") { nextSynQuestion(); return; }
+  if (act === "quit-quiz") {
+    askConfirm("같은 뜻 찾기를 나갈까요?", "진행 중인 문제는 기록되지 않아요.", () => { synQuiz = null; renderSynonym(); });
+    return;
+  }
+  if (act === "syn-home") { synQuiz = null; synMatch = null; renderSynonym(); return; }
+  if (act === "retry-wrong") {
+    if (!synQuiz) return;
+    const ids = synQuiz.wrongIds.slice();
+    const mode = synQuiz.mode;
+    synQuiz = null;
+    startSynQuiz(mode, { pairIds: ids, count: ids.length });
+    return;
+  }
+  if (act === "retry-same") {
+    if (!synQuiz) return;
+    const ids = synQuiz.poolIds.slice();
+    const mode = synQuiz.mode;
+    const count = synQuiz.baseCount;
+    synQuiz = null;
+    startSynQuiz(mode, { pairIds: ids, count });
+    return;
+  }
+  if (act === "submit-spell") { submitSynSpell(); return; }
+  if (act === "hint-spell") { hintSynSpell(); return; }
+  if (act === "match") { handleSynMatchClick(el); return; }
+  if (act === "match-next") {
+    if (synMatch) { synMatch.bi++; synMatch.sel = null; renderSynonym(); try { window.scrollTo(0, 0); } catch (e) {} }
+    return;
+  }
+  if (act === "match-finish") { finishSynMatch(); return; }
+  if (act === "match-restart") { startSynMatch(); return; }
+  if (act === "quit-match") {
+    askConfirm("짝 맞추기를 나갈까요?", "지금까지 맞춘 짝은 기록되지 않아요.", () => { synMatch = null; renderSynonym(); });
+    return;
+  }
+  if (act === "save-pair") { synSavePair(); return; }
+  if (act === "cancel-edit") { synEditId = null; synManageMsg = null; renderSynonym(); return; }
+  if (act === "bulk-add") { synBulkAdd(); return; }
+  if (act === "bulk-clear") { synBulkText = ""; synBulkMsg = null; renderSynonym(); return; }
+  if (act === "edit-pair") {
+    synEditId = el.getAttribute("data-pid");
+    synManageMsg = null;
+    synBulkMsg = null;
+    renderSynonym();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    const inp = document.getElementById("synTv");
+    if (inp && inp.focus) inp.focus();
+    return;
+  }
+  if (act === "del-pair") { synDeletePair(el.getAttribute("data-pid")); return; }
+}
+
+(function initSynEvents() {
+  const host = document.getElementById("tabSynonym");
+  if (!host || !host.addEventListener) return;
+  host.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    if (target.closest(".speak-btn")) return;
+    const hidden = target.closest(".hidden-syn");
+    if (hidden && synMode === "view" && !synQuiz && !synMatch) {
+      const card = hidden.closest(".syn-card");
+      if (card && card.querySelectorAll) {
+        card.querySelectorAll(".hidden-syn").forEach(x => x.classList.remove("hidden-syn"));
+      }
+      return;
+    }
+    const t = target.closest("[data-syn-act]");
+    if (!t) return;
+    handleSynAction(t.getAttribute("data-syn-act"), t);
+  });
+  host.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const id = e.target && e.target.id;
+    if (id === "synSpellInput") {
+      if (synQuiz && !synQuiz.answered) { e.preventDefault(); submitSynSpell(); }
+      return;
+    }
+    if (id === "synBulkInput") {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); synBulkAdd(); }
+      return;
+    }
+    if (id === "synTv" || id === "synPv" || id === "synKr" || id === "synPoint" || id === "synExTv" || id === "synExPv") {
+      e.preventDefault();
+      synSavePair();
+    }
+  });
+  host.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "synBulkInput") synBulkText = String(e.target.value || "");
+  });
+})();
+
+// ============================================================
+// 📙 숙어 (카드 보기 + 4지선다)
+//   저장: kmv_idioms · 기록: kmv_idiom_history · 시드 플래그: kmv_idiom_seeded_v1
+// ============================================================
+const IDIOM_KEY = STORE_PREFIX + "idioms";
+const IDIOM_HISTORY_KEY = STORE_PREFIX + "idiom_history";
+const IDIOM_SEED_FLAG = "kmv_idiom_seeded_v1";
+const IDIOM_GROUPS = [
+  { key: "basic", label: "사진 속 숙어" },
+  { key: "intrans", label: "자동사+전치사" },
+  { key: "verbs", label: "Key Verbs·구문" }
+];
+
+// 기본 56개 숙어 (12/26 사진 3장: 숙어 7 + 자동사+전치사 28 + Key Verbs·구문 21)
+const IDIOM_SEED = [
+  // 1) 사진 속 숙어 (7)
+  {id:"idi01", g:"basic", w:"be due to", m:"예정되어 있다"},
+  {id:"idi02", g:"basic", w:"due date", m:"만기일"},
+  {id:"idi03", g:"basic", w:"contrary to", m:"~와 대조적으로"},
+  {id:"idi04", g:"basic", w:"by -ing", m:"~함으로써"},
+  {id:"idi05", g:"basic", w:"after all", m:"결국, 어쨌든"},
+  {id:"idi06", g:"basic", w:"from now on", m:"지금부터"},
+  {id:"idi07", g:"basic", w:"as long as", m:"~하는 한"},
+  // 2) 자동사+전치사 어구 (28)
+  {id:"idi08", g:"intrans", w:"account for", m:"설명하다 (= explain)"},
+  {id:"idi09", g:"intrans", w:"add to", m:"증가시키다 (= increase)"},
+  {id:"idi10", g:"intrans", w:"agree with", m:"~에 동의[동감]하다"},
+  {id:"idi11", g:"intrans", w:"allow for", m:"~을 고려[감안]하다"},
+  {id:"idi12", g:"intrans", w:"apply for", m:"~을 신청하다"},
+  {id:"idi13", g:"intrans", w:"approve of", m:"~을 찬성[허락]하다"},
+  {id:"idi14", g:"intrans", w:"ask for", m:"~을 요청하다"},
+  {id:"idi15", g:"intrans", w:"call for", m:"~을 요구하다"},
+  {id:"idi16", g:"intrans", w:"care for", m:"~을 돌보다"},
+  {id:"idi17", g:"intrans", w:"complain about", m:"~을 불평하다"},
+  {id:"idi18", g:"intrans", w:"consist of", m:"~로 구성되다"},
+  {id:"idi19", g:"intrans", w:"deal with", m:"~을 처리하다"},
+  {id:"idi20", g:"intrans", w:"graduate from", m:"~을 졸업하다"},
+  {id:"idi21", g:"intrans", w:"hope for", m:"~을 바라다"},
+  {id:"idi22", g:"intrans", w:"insist on", m:"~을 요구[고집]하다"},
+  {id:"idi23", g:"intrans", w:"interfere with", m:"~을 방해하다"},
+  {id:"idi24", g:"intrans", w:"live on", m:"~을 먹고 살다[생활하다]"},
+  {id:"idi25", g:"intrans", w:"look after", m:"~을 돌보다"},
+  {id:"idi26", g:"intrans", w:"look at", m:"~을 자세히 보다[읽다]"},
+  {id:"idi27", g:"intrans", w:"look for", m:"~을 찾다"},
+  {id:"idi28", g:"intrans", w:"major in", m:"~을 전공하다"},
+  {id:"idi29", g:"intrans", w:"object to", m:"~을 반대하다"},
+  {id:"idi30", g:"intrans", w:"pay for", m:"~의 값을 지불하다"},
+  {id:"idi31", g:"intrans", w:"result in", m:"~한 결과를 낳다"},
+  {id:"idi32", g:"intrans", w:"result from", m:"~의 결과로 발생하다"},
+  {id:"idi33", g:"intrans", w:"subscribe to", m:"~을 구독하다"},
+  {id:"idi34", g:"intrans", w:"succeed in", m:"~에 성공하다"},
+  {id:"idi35", g:"intrans", w:"wait for", m:"~을 기다리다"},
+  // 3) Key Verbs, Phrases & Sentences (21)
+  {id:"idi36", g:"verbs", w:"think of A as B", m:"A를 B로 여기다", ex:"People once thought of corals as plants."},
+  {id:"idi37", g:"verbs", w:"regard A as B", m:"A를 B로 여기다", ex:"Everyone regards him as a good friend."},
+  {id:"idi38", g:"verbs", w:"look upon A as B", m:"A를 B로 여기다", ex:"I look upon my teacher as a mentor."},
+  {id:"idi39", g:"verbs", w:"view A as B", m:"A를 B로 여기다", ex:"She views me as her biggest rival."},
+  {id:"idi40", g:"verbs", w:"see A as B", m:"A를 B로 여기다", ex:"I saw the job interview as a chance."},
+  {id:"idi41", g:"verbs", w:"appoint A as B", m:"A를 B로 임명하다", ex:"The company appointed Sally as the manager."},
+  {id:"idi42", g:"verbs", w:"treat A as B", m:"A를 B로 대하다[여기다]", ex:"The family treated the dog as a member of their family."},
+  {id:"idi43", g:"verbs", w:"mistake A for B", m:"A를 B로 오인[오해]하다", ex:"My grandfather mistook me for my cousin."},
+  {id:"idi44", g:"verbs", w:"distinguish A from B", m:"A를 B와 구별하다", ex:"Some people can't distinguish video games from real life."},
+  {id:"idi45", g:"verbs", w:"tell A from B", m:"A를 B와 구별하다", ex:"Human beings can tell right from wrong."},
+  {id:"idi46", g:"verbs", w:"know A from B", m:"A를 B와 구별하다", ex:"I know good people from bad people."},
+  {id:"idi47", g:"verbs", w:"confuse A with B", m:"A를 B와 혼동하다", ex:"A woman confused me with a sales clerk."},
+  {id:"idi48", g:"verbs", w:"combine A with B", m:"A를 B와 혼합[결합]하다", ex:"Combine the eggs with a little flour."},
+  {id:"idi49", g:"verbs", w:"separate A from B", m:"A를 B로부터 분리하다", ex:"A magnet can separate iron from other metals."},
+  {id:"idi50", g:"verbs", w:"steal A from B", m:"A를 B에서 훔치다", ex:"He stole a painting from the museum."},
+  {id:"idi51", g:"verbs", w:"free A from B", m:"A를 B에서 벗어나게 하다", ex:"The evidence freed him from suspicion."},
+  {id:"idi52", g:"verbs", w:"turn A into B", m:"A를 B로 바꾸다", ex:"Warm temperatures turn snow into rain."},
+  {id:"idi53", g:"verbs", w:"exchange A for B", m:"A를 B로 바꾸다", ex:"You should exchange your currency for dollars."},
+  {id:"idi54", g:"verbs", w:"replace A with B", m:"A를 B로 교체하다", ex:"The store replaced lamps with LED lights."},
+  {id:"idi55", g:"verbs", w:"compare A with B", m:"A를 B와 비교하다", ex:"The study compares city life with rural life."},
+  {id:"idi56", g:"verbs", w:"prefer A to B", m:"A를 B보다 선호하다", ex:"I prefer the countryside to the city."}
+];
+
+let idiMode = "view";
+let idiFilter = "all";
+let idiBlind = false;
+let idiCount = 20;
+let idiQuiz = null;
+let idiEditId = null;
+let idiMsg = null;
+
+function idiomGroupKeys() { return IDIOM_GROUPS.map(g => g.key); }
+function idiomGroupLabel(g) {
+  const f = IDIOM_GROUPS.find(x => x.key === g);
+  return f ? f.label : "기타";
+}
+function idiomGroupClass(g) {
+  return g === "basic" ? "tv" : (g === "intrans" ? "pv" : "set");
+}
+function normalizeIdiom(x) {
+  return {
+    id: String(x.id || ""),
+    g: idiomGroupKeys().indexOf(x.g) >= 0 ? x.g : "intrans",
+    w: String(x.w),
+    m: String(x.m),
+    ex: x.ex ? String(x.ex) : ""
+  };
+}
+function getIdioms() {
+  const arr = loadJSON(IDIOM_KEY, []);
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(x => x && typeof x === "object" && x.w && x.m).map(normalizeIdiom);
+}
+function saveIdioms(list) { saveJSON(IDIOM_KEY, list); }
+function getIdiomHistory() {
+  const h = loadJSON(IDIOM_HISTORY_KEY, []);
+  return Array.isArray(h) ? h : [];
+}
+function saveIdiomHistory(rec) {
+  const h = getIdiomHistory();
+  h.unshift(rec);
+  saveJSON(IDIOM_HISTORY_KEY, h.slice(0, 30));
+}
+function initIdiomSeed() {
+  if (localStorage.getItem(IDIOM_SEED_FLAG) === "1") return;
+  if (localStorage.getItem(IDIOM_KEY) === null) {
+    saveJSON(IDIOM_KEY, IDIOM_SEED.map(x => Object.assign({}, x)));
+  }
+  localStorage.setItem(IDIOM_SEED_FLAG, "1");
+}
+function newIdiomId(idioms) {
+  const used = new Set(idioms.map(x => x.id));
+  let id;
+  do {
+    id = "idi" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  } while (used.has(id));
+  return id;
+}
+
+// 앞으로 올 이름이 같은 숙어는 보기에서 서로 제외 (중복 정답 방지)
+function idiomConflicts(a, b) {
+  if (!a || !b || a.id === b.id) return true;
+  if (normalizeSpell(a.w) === normalizeSpell(b.w)) return true;
+  if (normalizeSpell(a.m) === normalizeSpell(b.m)) return true;
+  const sa = meaningStems(a.m), sb = meaningStems(b.m);
+  return sa.some(x => sb.indexOf(x) >= 0);
+}
+
+// ---- 숙어 보기 ----
+function idiViewCardHtml(x, noBlind) {
+  const h = (idiBlind && !noBlind) ? " hidden-syn" : "";
+  return `<div class="syn-card idi-card">
+    <div class="word-item-top" style="margin-top:0;">
+      <span class="word-en-row">
+        <span class="word-en">${escapeHtml(x.w)}</span>
+        <span class="syn-tag ${idiomGroupClass(x.g)}">${escapeHtml(idiomGroupLabel(x.g))}</span>
+        ${speakBtnHtml(x.w, "숙어 발음", true)}
+      </span>
+    </div>
+    <div class="word-kr${h}" style="margin-top:5px;">${escapeHtml(x.m)}</div>
+    ${x.ex ? `<div class="syn-ex-row" style="margin-top:5px;"><div class="syn-ex${h}">${escapeHtml(x.ex)}</div>${speakBtnHtml(x.ex, "예문 듣기", true)}</div>` : ""}
+  </div>`;
+}
+
+function renderIdiViewHtml(idioms) {
+  const counts = {};
+  idioms.forEach(x => { counts[x.g] = (counts[x.g] || 0) + 1; });
+  if (idiFilter !== "all" && idiomGroupKeys().indexOf(idiFilter) < 0) idiFilter = "all";
+  const filtered = idiFilter === "all" ? idioms : idioms.filter(x => x.g === idiFilter);
+  const chips = [{ key: "all", label: "전체" }].concat(IDIOM_GROUPS).map(g => {
+    const cnt = g.key === "all" ? idioms.length : (counts[g.key] || 0);
+    return `<button type="button" class="chip${idiFilter === g.key ? " active" : ""}" data-idi-act="filter" data-group="${g.key}">${g.label} (${cnt})</button>`;
+  }).join("");
+  const listHtml = filtered.length
+    ? filtered.map(x => idiViewCardHtml(x)).join("")
+    : `<div class="empty-state">${idioms.length === 0 ? "등록된 숙어가 없어요.<br>[➕ 추가·관리]에서 숙어를 추가해 보세요." : "이 그룹에 숙어가 없어요."}</div>`;
+  const hist = getIdiomHistory();
+  const histHtml = hist.length ? `
+    <div class="section-head" style="margin-top:18px;">
+      <span class="section-title">🕒 최근 숙어 시험 기록</span>
+      <span class="section-note">${hist.length}건</span>
+    </div>
+    ${hist.slice(0, 10).map(h => `
+      <div class="word-item">
+        <div class="word-item-top">
+          <span class="word-en" style="font-size:15px;">${escapeHtml(h.title)} · <span style="color:${h.passed ? 'var(--green)' : 'var(--red)'}">${h.score}점 (${h.passed ? 'PASS' : '재도전'})</span></span>
+          <span class="word-id">${escapeHtml(h.date)}</span>
+        </div>
+        <div class="word-ex">${escapeHtml(h.modeLabel)} · ${h.correct}/${h.total}개 정답</div>
+      </div>`).join("")}` : "";
+  return `
+    <div class="panel-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">📙 숙어</span>
+        <span class="section-note">총 ${idioms.length}개</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">자동사+전치사 어구와 Key Verbs 구문(think of A as B 같은 표현)을 모은 숙어 카드예요. 🔊 를 누르면 발음이 나와요.</div>
+    </div>
+    <div class="filter-bar">${chips}</div>
+    <div class="toolbar">
+      <span class="study-count" style="margin-bottom:0;">${idiFilter === "all" ? "전체" : escapeHtml(idiomGroupLabel(idiFilter))} · ${filtered.length}개</span>
+      <button type="button" class="btn btn-secondary sm" data-idi-act="toggle-blind">${idiBlind ? "뜻 모두 보기" : "뜻 가리기"}</button>
+    </div>
+    ${listHtml}
+    ${histHtml}`;
+}
+
+function renderIdiQuizHomeHtml(idioms) {
+  const ok = idioms.length >= 2;
+  const opts = [10, 20, idioms.length].filter((v, i, a) => v > 0 && v <= idioms.length && a.indexOf(v) === i);
+  const cur = opts.indexOf(idiCount) >= 0 ? idiCount : (opts.indexOf(20) >= 0 ? 20 : opts[opts.length - 1]);
+  idiCount = cur;
+  const segHtml = opts.map(v => `<button type="button" class="seg-btn${cur === v ? " active" : ""}" data-idi-act="quiz-count" data-count="${v}">${v === idioms.length ? `전체 (${v})` : `${v}문제`}</button>`).join("");
+  return `
+    <div class="start-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">🎯 4지선다 · 숙어</span>
+        <span class="section-note">총 ${idioms.length}개</span>
+      </div>
+      <div class="opt-label">문항 수</div>
+      <div class="seg-row">${segHtml}</div>
+      <div class="start-note${ok ? "" : " warn"}">${ok ? "영어 숙어를 보고 뜻 고르기 / 뜻을 보고 숙어 고르기 문제가 섞여 나와요. 뜻이 같은 숙어(예: think of·regard A as B)는 오답 보기에서 빠져서 정답이 하나만 나와요." : "숙어가 2개 이상 있어야 4지선다를 풀 수 있어요. [➕ 추가·관리]에서 숙어를 더해 주세요."}</div>
+      <button type="button" class="btn btn-primary btn-big" data-idi-act="start-quiz"${ok ? "" : " disabled"}>🎯 숙어 4지선다 시작</button>
+    </div>`;
+}
+
+function renderIdiManageHtml(idioms) {
+  const ed = idiEditId ? idioms.find(x => x.id === idiEditId) : null;
+  if (idiEditId && !ed) idiEditId = null;
+  const grp = ed ? ed.g : "intrans";
+  const v = x => escapeHtml(x || "");
+  const msg = `<div class="form-status${idiMsg ? " show " + (idiMsg.ok ? "ok" : "err") : ""}" id="idiFormStatus">${idiMsg ? escapeHtml(idiMsg.text) : ""}</div>`;
+  const gopts = IDIOM_GROUPS.map(g => `<option value="${g.key}"${grp === g.key ? " selected" : ""}>${g.label}</option>`).join("");
+  const listHtml = idioms.length
+    ? idioms.map(idIManageItemHtml).join("")
+    : `<div class="empty-state">등록된 숙어가 없어요.<br>위에서 첫 숙어를 추가해 보세요!</div>`;
+  return `
+    <div class="panel-card">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-title">${ed ? "✏️ 숙어 수정" : "➕ 숙어 추가"}</span>
+        <span class="section-note">숙어·뜻은 필수, 예문은 선택</span>
+      </div>
+      <div class="form-grid">
+        <select class="form-input" id="idiGroup">${gopts}</select>
+        <input class="form-input" id="idiW" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="숙어 (필수) · 예: result in, mistake A for B" value="${v(ed && ed.w)}">
+        <input class="form-input" id="idiM" type="text" autocomplete="off" placeholder="뜻 (필수) · 예: ~한 결과를 낳다" value="${v(ed && ed.m)}">
+        <input class="form-input" id="idiEx" type="text" autocomplete="off" placeholder="예문 (선택) · 예: The accident resulted in many injuries." value="${v(ed && ed.ex)}">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" data-idi-act="save-idiom">${ed ? "수정 저장" : "추가하기"}</button>
+        ${ed ? '<button type="button" class="btn btn-secondary" data-idi-act="cancel-edit">취소</button>' : ""}
+      </div>
+      ${msg}
+    </div>
+    <div class="section-head">
+      <span class="section-title">📚 숙어 목록 <span style="color:var(--ink-muted); font-size:12.5px; font-weight:700;">(총 ${idioms.length}개)</span></span>
+    </div>
+    <div id="idiManageList">${listHtml}</div>`;
+}
+
+function idIManageItemHtml(x) {
+  return `
+    <div class="word-item">
+      <div class="word-item-top">
+        <span class="word-en-row">
+          <span class="word-en">${escapeHtml(x.w)}</span>
+          <span class="syn-tag ${idiomGroupClass(x.g)}">${escapeHtml(idiomGroupLabel(x.g))}</span>
+          ${speakBtnHtml(x.w, "숙어 발음", true)}
+        </span>
+      </div>
+      <div class="word-kr">${escapeHtml(x.m)}</div>
+      ${x.ex ? `<div class="syn-ex-row" style="margin-top:4px;"><div class="syn-ex">${escapeHtml(x.ex)}</div>${speakBtnHtml(x.ex, "예문 듣기", true)}</div>` : ""}
+      <div class="word-item-actions">
+        <button type="button" class="btn btn-outline sm" data-idi-act="edit-idiom" data-id="${escapeHtml(x.id)}">✏️ 수정</button>
+        <button type="button" class="btn btn-outline sm danger" data-idi-act="del-idiom" data-id="${escapeHtml(x.id)}">🗑 삭제</button>
+      </div>
+    </div>`;
+}
+
+// ---- 숙어 4지선다 문제 ----
+function buildIdiQuestions(pickPool, count, allIdioms) {
+  const all = allIdioms && allIdioms.length ? allIdioms : pickPool;
+  const picks = shuffle(pickPool);
+  const wanted = count && count > 0 ? Math.min(count, picks.length) : picks.length;
+  return picks.slice(0, wanted).map(it => {
+    const dir = Math.random() < 0.5 ? "toMeaning" : "toIdiom";
+    const chosen = [it];
+    const others = shuffle(all.filter(x => x.id !== it.id));
+    for (let i = 0; i < others.length && chosen.length < 4; i++) {
+      const c = others[i];
+      if (chosen.some(t => idiomConflicts(t, c))) continue;
+      chosen.push(c);
+    }
+    const opts = shuffle(chosen).map(x => ({ pid: x.id, text: dir === "toMeaning" ? x.m : x.w }));
+    return {
+      id: it.id,
+      dir,
+      dirLabel: dir === "toMeaning" ? "숙어 → 뜻" : "뜻 → 숙어",
+      prompt: dir === "toMeaning" ? it.w : it.m,
+      answerText: dir === "toMeaning" ? it.m : it.w,
+      options: opts
+    };
+  });
+}
+
+function startIdiQuiz(count, opts) {
+  opts = opts || {};
+  const idioms = getIdioms();
+  const pool = opts.ids && opts.ids.length ? idioms.filter(x => opts.ids.indexOf(x.id) >= 0) : idioms.slice();
+  if (!pool.length) return;
+  const ids = pool.map(x => x.id);
+  const n = count && count > 0 ? Math.min(count, pool.length) : pool.length;
+  const questions = buildIdiQuestions(pool, n, idioms);
+  if (!questions.length) return;
+  idiQuiz = {
+    modeLabel: "4지선다 숙어",
+    questions,
+    index: 0,
+    correctCount: 0,
+    wrongIds: [],
+    answered: false,
+    finished: false,
+    saved: false,
+    score: 0,
+    passed: false,
+    poolIds: ids,
+    baseCount: n
+  };
+  renderIdioms();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function answerIdiQuiz(pid) {
+  const s = idiQuiz;
+  if (!s || s.answered || s.finished) return;
+  const q = s.questions[s.index];
+  const opt = q.options.find(o => o.pid === pid);
+  if (!opt) return;
+  q.userPid = pid;
+  q.userText = opt.text;
+  q.correct = pid === q.id;
+  s.answered = true;
+  if (q.correct) s.correctCount++;
+  else if (s.wrongIds.indexOf(q.id) < 0) s.wrongIds.push(q.id);
+  renderIdioms();
+}
+
+function nextIdiQuestion() {
+  const s = idiQuiz;
+  if (!s || s.finished) return;
+  s.index++;
+  s.answered = false;
+  if (s.index >= s.questions.length) finishIdiQuiz();
+  renderIdioms();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function finishIdiQuiz() {
+  const s = idiQuiz;
+  if (!s || s.saved) return;
+  const total = s.questions.length;
+  const score = total ? Math.round((s.correctCount / total) * 100) : 0;
+  s.score = score;
+  s.passed = score >= PASS_SCORE;
+  s.saved = true;
+  s.finished = true;
+  saveIdiomHistory({
+    title: "📙 숙어 " + total + "문제",
+    modeLabel: "4지선다 숙어",
+    score,
+    correct: s.correctCount,
+    total,
+    passed: s.passed,
+    date: formatDateNow()
+  });
+}
+
+function idiFeedbackHtml(isCorrect, it, q) {
+  if (!it) return "";
+  const parts = [];
+  parts.push(`<div class="feedback-head">${isCorrect ? "⭕ 정답!" : "❌ 오답! 정답은 " + escapeHtml(q.answerText)}</div>`);
+  parts.push(`<div class="feedback-detail">`);
+  if (!isCorrect && q.userText) parts.push(`<div>고른 답: <span style="text-decoration:line-through;">${escapeHtml(q.userText)}</span></div>`);
+  parts.push(`<div class="word-en-row" style="margin-top:4px;"><strong style="font-size:16px;">${escapeHtml(it.w)}</strong>${speakBtnHtml(it.w, "숙어 발음", true)}</div>`);
+  parts.push(`<div style="font-weight:800; color:var(--brand);">${escapeHtml(it.m)}</div>`);
+  if (it.ex) parts.push(`<div class="syn-ex-row" style="margin-top:4px;"><div class="syn-ex">${escapeHtml(it.ex)}</div>${speakBtnHtml(it.ex, "예문 듣기", true)}</div>`);
+  parts.push(`</div>`);
+  return `<div class="feedback-box show ${isCorrect ? "ok" : "no"}">${parts.join("")}</div>`;
+}
+
+function idiQuizResultHtml(s) {
+  const idioms = getIdioms();
+  const wrongItems = s.wrongIds.map(id => idioms.find(x => x.id === id)).filter(Boolean);
+  const total = s.questions.length;
+  const score = s.score != null ? s.score : (total ? Math.round((s.correctCount / total) * 100) : 0);
+  const passed = s.passed != null ? s.passed : score >= PASS_SCORE;
+  const wrongHtml = wrongItems.length
+    ? `<div style="text-align:left; margin-top:18px;">
+        <div class="section-head"><span class="section-title">이번에 틀린 숙어 (${wrongItems.length}개)</span></div>
+        ${wrongItems.map(x => idiViewCardHtml(x, true)).join("")}
+      </div>`
+    : `<div class="empty-state" style="margin-top:16px;">틀린 숙어가 하나도 없어요! 완벽해요 👏</div>`;
+  return `
+    <div class="result-box">
+      <div style="font-size:13px; color:var(--ink-muted); font-weight:700;">📙 숙어 · ${escapeHtml(s.modeLabel)}</div>
+      <div class="result-score">${score}점</div>
+      <div class="result-stamp ${passed ? "pass" : "fail"}">${passed ? "PASS · 통과!" : "90점 미만 · 재시험"}</div>
+      <div style="font-size:14px; color:var(--ink-muted); margin-bottom:16px;">${total}문제 중 ${s.correctCount}개 정답</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" data-idi-act="idi-home" style="flex:1;">숙어로</button>
+        ${wrongItems.length
+          ? `<button type="button" class="btn btn-danger" data-idi-act="retry-wrong" style="flex:1.4;">틀린 것만 바로 다시</button>`
+          : `<button type="button" class="btn btn-primary" data-idi-act="retry-same" style="flex:1.4;">한 번 더 풀기</button>`}
+      </div>
+      ${wrongHtml}
+    </div>`;
+}
+
+function renderIdiQuiz(root) {
+  const s = idiQuiz;
+  if (s.finished) { root.innerHTML = idiQuizResultHtml(s); return; }
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  const pct = Math.round((s.index / total) * 100);
+  const it = getIdioms().find(x => x.id === q.id);
+  const answered = s.answered;
+  const nextLabel = s.index + 1 >= total ? "채점 결과 보기 →" : "다음 문제 →";
+  const optsHtml = q.options.map((o, i) => {
+    let cls = "choice-btn";
+    if (answered) {
+      if (o.pid === q.id) cls += " correct";
+      else if (o.pid === q.userPid) cls += " wrong";
+    }
+    return `<button type="button" class="${cls}" data-idi-act="quiz-opt" data-pid="${escapeHtml(o.pid)}"${answered ? " disabled" : ""}><span class="choice-num">${i + 1}</span><span>${escapeHtml(o.text)}</span></button>`;
+  }).join("");
+  const promptHtml = q.dir === "toMeaning"
+    ? `<div class="q-stem">이 숙어의 뜻은?</div>
+       <div class="q-word-row">
+         <div class="q-word">${escapeHtml(q.prompt)}</div>
+         ${speakBtnHtml(q.prompt, "숙어 발음", false)}
+       </div>`
+    : `<div class="q-stem">이 뜻에 맞는 숙어는?</div>
+       <div class="q-word-row">
+         <div class="q-word" style="font-size:clamp(19px, 5.6vw, 26px);">${escapeHtml(q.prompt)}</div>
+       </div>`;
+  root.innerHTML = `
+    <div class="quiz-header">
+      <button type="button" class="btn btn-secondary" data-idi-act="quit-quiz" style="padding:8px 12px; font-size:13px;">나가기</button>
+      <div class="quiz-prog-text">🎯 숙어 4지선다</div>
+      <div class="quiz-prog-text">${s.index + 1} / ${total}</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div class="q-card">
+      <div class="q-meta"><span>🎯 4지선다 · 숙어</span><span>${escapeHtml(q.dirLabel)}</span></div>
+      ${promptHtml}
+      <div class="choices">${optsHtml}</div>
+      ${answered ? idiFeedbackHtml(q.correct, it, q) : '<div class="feedback-box" id="idiFeedback"></div>'}
+      <div id="idiNextWrap" style="margin-top:12px; display:${answered ? "block" : "none"};">
+        <button type="button" class="btn btn-primary" data-idi-act="next-q" style="width:100%;">${nextLabel}</button>
+      </div>
+    </div>`;
+}
+
+function renderIdioms() {
+  const root = document.getElementById("idiRoot");
+  if (!root) return;
+  if (idiQuiz) { renderIdiQuiz(root); return; }
+  const idioms = getIdioms();
+  const modes = [
+    { key: "view", label: "📖 보기" },
+    { key: "quiz", label: "🎯 4지선다" },
+    { key: "manage", label: "➕ 추가·관리" }
+  ];
+  let html = `<div class="syn-subnav">${modes.map(m => `<button type="button" class="chip${idiMode === m.key ? " active" : ""}" data-idi-act="mode" data-mode="${m.key}">${m.label}</button>`).join("")}</div>`;
+  if (idiMode === "quiz") html += renderIdiQuizHomeHtml(idioms);
+  else if (idiMode === "manage") html += renderIdiManageHtml(idioms);
+  else html += renderIdiViewHtml(idioms);
+  root.innerHTML = html;
+}
+
+function idiFieldVal(id) {
+  const el = document.getElementById(id);
+  return el && el.value != null ? String(el.value).trim() : "";
+}
+function showIdiFormStatus(msg, ok) {
+  const el = document.getElementById("idiFormStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "form-status show " + (ok ? "ok" : "err");
+}
+function idiSaveIdiom() {
+  const w = idiFieldVal("idiW"), m = idiFieldVal("idiM"), ex = idiFieldVal("idiEx");
+  let g = idiFieldVal("idiGroup");
+  if (idiomGroupKeys().indexOf(g) < 0) g = "intrans";
+  if (!w || !m) {
+    showIdiFormStatus("숙어와 뜻은 꼭 입력해 주세요.", false);
+    return;
+  }
+  if (!/[A-Za-z]/.test(w)) {
+    showIdiFormStatus("영어 숙어를 넣어 주세요. (예: result in)", false);
+    return;
+  }
+  const idioms = getIdioms();
+  if (idiEditId) {
+    const t = idioms.find(x => x.id === idiEditId);
+    if (!t) { idiEditId = null; showIdiFormStatus("수정하려던 숙어를 찾지 못했어요.", false); return; }
+    Object.assign(t, { g, w, m, ex });
+    saveIdioms(idioms);
+    idiEditId = null;
+    idiMsg = { text: `'${w}' 숙어를 수정했어요.`, ok: true };
+  } else {
+    if (idioms.some(x => normalizeSpell(x.w) === normalizeSpell(w))) {
+      showIdiFormStatus(`'${w}' 숙어는 이미 있어요.`, false);
+      return;
+    }
+    idioms.push({ id: newIdiomId(idioms), g, w, m, ex });
+    saveIdioms(idioms);
+    idiMsg = { text: `'${w}' 숙어를 추가했어요! (총 ${idioms.length}개)`, ok: true };
+  }
+  renderIdioms();
+}
+function idiDeleteIdiom(id) {
+  const idioms = getIdioms();
+  const item = idioms.find(x => x.id === id);
+  if (!item) return;
+  askConfirm("숙어를 삭제할까요?", `"${item.w}" 숙어를 목록에서 지웁니다.`, () => {
+    const next = getIdioms().filter(x => x.id !== id);
+    saveIdioms(next);
+    if (idiEditId === id) idiEditId = null;
+    idiMsg = { text: `'${item.w}' 숙어를 삭제했어요. (남은 숙어 ${next.length}개)`, ok: true };
+    renderIdioms();
+  });
+}
+
+function handleIdiAction(act, el) {
+  if (!act) return;
+  if (act === "mode") {
+    idiMode = el.getAttribute("data-mode") || "view";
+    idiEditId = null;
+    idiMsg = null;
+    renderIdioms();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return;
+  }
+  if (act === "filter") { idiFilter = el.getAttribute("data-group") || "all"; renderIdioms(); return; }
+  if (act === "toggle-blind") { idiBlind = !idiBlind; renderIdioms(); return; }
+  if (act === "quiz-count") { idiCount = Number(el.getAttribute("data-count")) || 0; renderIdioms(); return; }
+  if (act === "start-quiz") { startIdiQuiz(idiCount, {}); return; }
+  if (act === "quiz-opt") { answerIdiQuiz(el.getAttribute("data-pid")); return; }
+  if (act === "next-q") { nextIdiQuestion(); return; }
+  if (act === "quit-quiz") {
+    askConfirm("숙어 시험을 나갈까요?", "진행 중인 문제는 기록되지 않아요.", () => { idiQuiz = null; renderIdioms(); });
+    return;
+  }
+  if (act === "idi-home") { idiQuiz = null; renderIdioms(); return; }
+  if (act === "retry-wrong") {
+    if (!idiQuiz) return;
+    const ids = idiQuiz.wrongIds.slice();
+    idiQuiz = null;
+    startIdiQuiz(ids.length, { ids });
+    return;
+  }
+  if (act === "retry-same") {
+    if (!idiQuiz) return;
+    const ids = idiQuiz.poolIds.slice();
+    const count = idiQuiz.baseCount;
+    idiQuiz = null;
+    startIdiQuiz(count, { ids });
+    return;
+  }
+  if (act === "save-idiom") { idiSaveIdiom(); return; }
+  if (act === "cancel-edit") { idiEditId = null; idiMsg = null; renderIdioms(); return; }
+  if (act === "edit-idiom") {
+    idiEditId = el.getAttribute("data-id");
+    idiMsg = null;
+    renderIdioms();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    const inp = document.getElementById("idiW");
+    if (inp && inp.focus) inp.focus();
+    return;
+  }
+  if (act === "del-idiom") { idiDeleteIdiom(el.getAttribute("data-id")); return; }
+}
+
+(function initIdiomEvents() {
+  const host = document.getElementById("tabIdioms");
+  if (!host || !host.addEventListener) return;
+  host.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    if (target.closest(".speak-btn")) return;
+    const hidden = target.closest(".hidden-syn");
+    if (hidden && idiMode === "view" && !idiQuiz) {
+      const card = hidden.closest(".syn-card");
+      if (card && card.querySelectorAll) {
+        card.querySelectorAll(".hidden-syn").forEach(x => x.classList.remove("hidden-syn"));
+      }
+      return;
+    }
+    const t = target.closest("[data-idi-act]");
+    if (!t) return;
+    handleIdiAction(t.getAttribute("data-idi-act"), t);
+  });
+  host.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const id = e.target && e.target.id;
+    if (id === "idiW" || id === "idiM" || id === "idiEx") {
+      e.preventDefault();
+      idiSaveIdiom();
+    }
+  });
+})();
+
+// ============================================================
 // 이벤트 연결
 // ============================================================
 document.querySelectorAll(".nav-tab").forEach(b => {
@@ -2825,16 +4622,20 @@ document.getElementById("confirmCancelBtn").onclick = () => {
     applyVocabBackup(clean);
     initSeed(); // 예전 백업을 복원해도 v3 새 단어 52개(오타·빈 예문)가 바로 채워지도록
     initRecordSeed();
+    initSynSeed(); // 예전 백업(같은 뜻 짝 없음)을 복원하면 기본 13세트가 바로 채워짐
+    initIdiomSeed(); // 예전 백업(숙어 없음)을 복원하면 기본 56개가 바로 채워짐
     refreshAll();
     restoreText.value = "";
     showBackupStatus(
       restoreStatus,
-      `복원 완료! 단어 ${getWords().length}개 · 오답 ${liveWrong().length}개 · 외움 ${liveMastered().length}개, 시험 기록 ${getHistory().length}건이 적용됐어요.`,
+      `복원 완료! 단어 ${getWords().length}개 · 같은 뜻 짝 ${getSynPairs().length}세트 · 숙어 ${getIdioms().length}개 · 오답 ${liveWrong().length}개 · 외움 ${liveMastered().length}개, 시험 기록 ${getHistory().length}건이 적용됐어요.`,
       true
     );
   };
 })();
 
+initSynSeed();
+initIdiomSeed();
 initSeed();
 initRecordSeed();
 refreshAll();
