@@ -998,7 +998,6 @@
           <input class="form-input" id="inMeaning" type="text" autocomplete="off" placeholder="뜻 (필수) · 예: 믿음, 신뢰">
           <input class="form-input" id="inPos" type="text" autocomplete="off" placeholder="품사 (선택) · 예: 명, 동, 형, 숙">
           <input class="form-input" id="inEx" type="text" autocomplete="off" placeholder="예문 (선택) · 비워도 돼요">
-          <input class="form-input" id="inKr" type="text" autocomplete="off" placeholder="해석 (선택)">
         </div>
         <div class="form-actions">
           <button class="btn btn-primary" id="saveWordBtn">추가하기</button>
@@ -2005,7 +2004,7 @@ function renderWordList() {
   const M = liveMastered();
   const q = wordSearch.trim().toLowerCase();
   const filtered = q
-    ? words.filter(w => [w.w, w.m, w.pos, w.note, w.ex, w.kr].join(" ").toLowerCase().includes(q))
+    ? words.filter(w => [w.w, w.m, w.pos, w.note, w.ex].join(" ").toLowerCase().includes(q))
     : words;
 
   document.getElementById("wordCountLabel").textContent = q
@@ -2026,8 +2025,8 @@ function renderWordList() {
     const isM = M.includes(item.id);
     const idAttr = escapeHtml(item.id);
     const exHtml = item.ex
-      ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}${item.kr ? `<br>${escapeHtml(item.kr)}` : ""}</div>${speakBtnHtml(item.ex, "예문 듣기", true)}</div>`
-      : (item.kr ? `<div class="word-ex">${escapeHtml(item.kr)}</div>` : "");
+      ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}</div>${speakBtnHtml(item.ex, "예문 듣기", true)}</div>`
+      : "";
     return `
       <div class="word-item" data-id="${idAttr}">
         <div class="word-item-top">
@@ -2068,7 +2067,7 @@ function newWordId(words) {
 
 function clearWordForm() {
   editingId = null;
-  ["inWord", "inMeaning", "inPos", "inEx", "inKr"].forEach(id => { document.getElementById(id).value = ""; });
+  ["inWord", "inMeaning", "inPos", "inEx"].forEach(id => { document.getElementById(id).value = ""; });
   document.getElementById("wordFormTitle").textContent = "➕ 단어 추가";
   document.getElementById("saveWordBtn").textContent = "추가하기";
   document.getElementById("cancelEditBtn").style.display = "none";
@@ -2079,7 +2078,6 @@ function saveWordFromForm() {
   const m = document.getElementById("inMeaning").value.trim();
   const pos = document.getElementById("inPos").value.trim();
   const ex = document.getElementById("inEx").value.trim();
-  const kr = document.getElementById("inKr").value.trim();
   if (!w || !m) {
     showFormStatus("formStatus", "영단어와 뜻은 꼭 입력해 주세요.", false);
     if (!w) document.getElementById("inWord").focus();
@@ -2095,14 +2093,14 @@ function saveWordFromForm() {
       renderWordList();
       return;
     }
-    target.w = w; target.m = m; target.pos = pos; target.ex = ex; target.kr = kr;
+    target.w = w; target.m = m; target.pos = pos; target.ex = ex;
     saveWords(words);
     showFormStatus("formStatus", `'${w}' 단어를 수정했어요.`, true);
     clearWordForm();
     renderWordList();
     renderHome();
   } else {
-    words.push({ id: newWordId(words), w, pos, m, note: "", ex, kr });
+    words.push({ id: newWordId(words), w, pos, m, note: "", ex, kr: "" });
     saveWords(words);
     showFormStatus("formStatus", `'${w}' 단어를 추가했어요! (총 ${words.length}개)`, true);
     clearWordForm();
@@ -2120,7 +2118,6 @@ function startEditWord(id) {
   document.getElementById("inMeaning").value = item.m;
   document.getElementById("inPos").value = item.pos;
   document.getElementById("inEx").value = item.ex;
-  document.getElementById("inKr").value = item.kr;
   document.getElementById("wordFormTitle").textContent = "✏️ 단어 수정";
   document.getElementById("saveWordBtn").textContent = "수정 저장";
   document.getElementById("cancelEditBtn").style.display = "inline-flex";
@@ -2276,8 +2273,8 @@ function renderStudy() {
     const blindCls = blindMeanings ? " hidden-meaning" : "";
     const idAttr = escapeHtml(item.id);
     const exHtml = item.ex
-      ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}${item.kr ? `<br>${escapeHtml(item.kr)}` : ""}</div>${speakBtnHtml(item.ex, "예문 듣기", false)}</div>`
-      : (item.kr ? `<div class="word-ex">${escapeHtml(item.kr)}</div>` : "");
+      ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}</div>${speakBtnHtml(item.ex, "예문 듣기", false)}</div>`
+      : "";
     return `
       <div class="word-item" data-id="${idAttr}">
         <div class="word-item-top">
@@ -2340,7 +2337,7 @@ function renderWrong() {
             </span>
           </div>
           <div class="word-kr">${escapeHtml(item.m)}${item.note ? `<span class="note-pill">${escapeHtml(item.note)}</span>` : ""}</div>
-          ${item.ex ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}${item.kr ? `<br>${escapeHtml(item.kr)}` : ""}</div>${speakBtnHtml(item.ex, "예문 듣기", true)}</div>` : ""}
+          ${item.ex ? `<div class="word-ex-row"><div class="word-ex">${escapeHtml(item.ex)}</div>${speakBtnHtml(item.ex, "예문 듣기", true)}</div>` : ""}
         </div>`;
     }).join("");
   }
@@ -2483,7 +2480,7 @@ function renderQuestion() {
           ${speakBtnHtml(q.item.w, "단어 발음", false)}
         </div>
         ${q.item.note ? `<div class="q-note">${escapeHtml(q.item.note)}</div>` : ""}
-        ${q.item.ex ? `<div class="q-example">${escapeHtml(q.item.ex)}${q.item.kr ? `<br><span style="opacity:0.8;">${escapeHtml(q.item.kr)}</span>` : ""}</div>` : ""}
+        ${q.item.ex ? `<div class="q-example">${escapeHtml(q.item.ex)}</div>` : ""}
         <div class="choices">
           ${q.options.map((opt, i) => `
             <button class="choice-btn" data-opt-id="${escapeHtml(opt.id)}">
@@ -2511,7 +2508,7 @@ function renderQuestion() {
           <span>${escapeHtml(q.item.pos || "")}</span>
         </div>
         <div class="q-meaning-prompt">${escapeHtml(q.item.m)}</div>
-        ${hasEx ? `<div class="q-example">${escapeHtml(masked)}${q.item.kr ? `<br><span style="opacity:0.8;">${escapeHtml(q.item.kr)}</span>` : ""}</div>` : ""}
+        ${hasEx ? `<div class="q-example">${escapeHtml(masked)}</div>` : ""}
         <div class="spell-box">
           <input class="spell-input" id="spellInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="영단어 입력..." />
           <div class="spell-actions">
@@ -2588,7 +2585,7 @@ function showFeedback(isCorrect, item, userAns, qType) {
     <div class="feedback-detail">
       <span class="feedback-word"><strong>${escapeHtml(item.w)}</strong>${speakBtnHtml(item.w, "정답 발음", true)}</span> — ${escapeHtml(item.m)}${item.note ? ` <span style="color:var(--ink-muted);">(${escapeHtml(item.note)})</span>` : ""}${acceptedNote}<br>
       ${!isCorrect && userAns ? `입력한 답: <span style="text-decoration:line-through;">${escapeHtml(userAns)}</span><br>` : ""}
-      ${item.ex ? `<span style="color:var(--ink-muted);">${escapeHtml(item.ex)}${item.kr ? "<br>" + escapeHtml(item.kr) : ""}</span>` : ""}
+      ${item.ex ? `<span style="color:var(--ink-muted);">${escapeHtml(item.ex)}</span>` : ""}
     </div>
   `;
   const nw = document.getElementById("nextWrap");
@@ -4464,7 +4461,7 @@ document.getElementById("cancelEditBtn").onclick = () => {
   clearWordForm();
   document.getElementById("formStatus").className = "form-status";
 };
-["inWord", "inMeaning", "inPos", "inEx", "inKr"].forEach(id => {
+["inWord", "inMeaning", "inPos", "inEx"].forEach(id => {
   document.getElementById(id).addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); saveWordFromForm(); }
   });
