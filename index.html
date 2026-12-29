@@ -1169,6 +1169,7 @@ const BACKUP_PREFIX = "KMV_BACKUP_V1:";
 const SEED_FLAG = "kmv_seeded_v1";
 const SEED_FLAG_V2 = "kmv_seeded_v2";
 const SEED_FLAG_V3 = "kmv_seeded_v3"; // 12/26: 새 단어 52개(umy...) 반영 플래그
+const SEED_FLAG_V4 = "kmv_seeded_v4"; // 12/29: 사진 2장 단어 11개(v4_...) 반영 플래그
 const SEED_V2_FROM = 71; // s71~s91: 12/22 추가분
 const SEED_V2_TO = 91;
 const RECORD_SEED_FLAG = "kmv_record_seeded_v2"; // 12/22 02:47 시험 기록·오답 6개 1회 시드 플래그
@@ -1203,8 +1204,8 @@ const RECORD_SEED_V3_HISTORY = [
   {title: "⚡ 전체 단어 70문제", modeLabel: "4지선다 객관식", score: 91, correct: 64, total: 70, passed: true, date: "12/22 02:47"}
 ];
 
-// 기본 시드 143단어·표현 (손글씨 91 + 12/22 추가 21 + 12/26 백업 추가 52: 오타 4곳 수정·품사·예문·해석 보완)
-// v1·v2는 기존 기기에 없는 것만 덧붙임, v3는 52개(umy...)의 빈 칸·옛 오타만 고쳐 씀
+// 기본 시드 154단어·표현 (손글씨 91 + 12/22 추가 21 + 12/26 백업 추가 52 + 12/29 사진 2장 추가 11)
+// v1·v2는 기존 기기에 없는 것만 덧붙임, v3는 52개(umy...)의 빈 칸·옛 오타만 고쳐 씀, v4는 새 11개(v4_...) 중 없는 것만 덧붙임
 const SEED_WORDS = [
   {id:"s01", w:"faith", pos:"명", m:"믿음, 신뢰", ex:"She has faith in her own ability.", kr:"그녀는 자신의 능력을 믿는다."},
   {id:"s02", w:"extreme", pos:"형", m:"극도의", ex:"The desert has extreme heat in summer.", kr:"그 사막은 여름에 극도의 더위가 있다."},
@@ -1348,7 +1349,18 @@ const SEED_WORDS = [
   {id:"umy48a3uj4", w:"reflect", pos:"동", m:"깊이 생각하다, 반사하다, 반영하다", ex:"The lake reflects the mountains and the sky.", kr:"그 호수는 산과 하늘을 반사한다."},
   {id:"umy48aektx8", w:"interaction", pos:"명", m:"상호작용", ex:"Online games allow interaction with players around the world.", kr:"온라인 게임은 전 세계 플레이어들과의 상호작용을 가능하게 한다."},
   {id:"umy48ak3lm5", w:"miss", pos:"동", m:"놓치다", ex:"Hurry up, or you will miss the bus.", kr:"서둘러라, 그렇지 않으면 버스를 놓칠 것이다."},
-  {id:"umy48b28u53", w:"engage in", pos:"숙", m:"~에 참여하다", note:"= take part in", ex:"Many students engage in sports after school.", kr:"많은 학생들이 방과 후에 스포츠에 참여한다."}
+  {id:"umy48b28u53", w:"engage in", pos:"숙", m:"~에 참여하다", note:"= take part in", ex:"Many students engage in sports after school.", kr:"많은 학생들이 방과 후에 스포츠에 참여한다."},
+  {id:"v4_01", w:"intrinsically", pos:"부", m:"본질적으로", note:"= by nature", ex:"Curiosity is intrinsically connected to learning.", kr:"호기심은 본질적으로 배움과 연결되어 있다."},
+  {id:"v4_02", w:"inextricably", pos:"부", m:"불가분하게 (떼려야 뗄 수 없게)", note:"be inextricably linked", ex:"Music and memory are inextricably linked.", kr:"음악과 기억은 떼려야 뗄 수 없게 연결되어 있다."},
+  {id:"v4_03", w:"renewal", pos:"명", m:"개선", note:"갱신, 재생", ex:"The city announced a renewal plan for the old downtown.", kr:"도시는 오래된 중심가의 개선 계획을 발표했다."},
+  {id:"v4_04", w:"vitality", pos:"명", m:"활력", ex:"Regular exercise gives me more vitality.", kr:"규칙적인 운동은 나에게 더 많은 활력을 준다."},
+  {id:"v4_05", w:"go bad", pos:"숙", m:"상하다", note:"2V + C (go + 형용사)", ex:"Milk goes bad quickly in hot weather.", kr:"우유는 더운 날씨에 빨리 상한다."},
+  {id:"v4_06", w:"run short", pos:"숙", m:"부족하다", note:"run short of + 명사 (short = 부족한)", ex:"We are running short of time.", kr:"우리는 시간이 부족하다."},
+  {id:"v4_07", w:"still", pos:"부/형", m:"여전히, 아직도 / (형) 가만히 있는", ex:"He still lives in that old house.", kr:"그는 여전히 그 오래된 집에 산다."},
+  {id:"v4_08", w:"stay still", pos:"숙", m:"가만히 있다", note:"stay + still(형)", ex:"The puppy stayed still during the bath.", kr:"강아지는 목욕하는 동안 가만히 있었다."},
+  {id:"v4_09", w:"stand still", pos:"숙", m:"가만히 서 있다", note:"stand + still(형)", ex:"The children stood still when the teacher came in.", kr:"선생님이 들어오셨을 때 아이들은 가만히 서 있었다."},
+  {id:"v4_10", w:"sit still", pos:"숙", m:"가만히 앉아 있다", note:"sit + still(형)", ex:"It is hard for a young child to sit still for long.", kr:"어린아이가 오래 가만히 앉아 있기는 어렵다."},
+  {id:"v4_11", w:"optimal", pos:"형", m:"최상의", note:"= best", ex:"Morning is the optimal time to study.", kr:"아침은 공부하기에 최상의 시간이다."}
 ];
 
 function loadJSON(key, fallback) {
@@ -1433,7 +1445,7 @@ const SEED_V3_OLD = {
   "umy47mtnkk1": { pos: "Adv" }           // highly (Adv → 부)
 };
 function seedV3Words() {
-  return SEED_WORDS.filter(x => !/^s\d+$/.test(String(x.id)));
+  return SEED_WORDS.filter(x => /^umy/.test(String(x.id)));
 }
 function upgradeSeedV3Words() {
   const words = getWords();
@@ -1471,28 +1483,57 @@ function upgradeSeedV3Words() {
   return touched;
 }
 
+// ---- v4 (12/29): 사진 2장에서 새로 추가한 11개(v4_...) ----
+// 기존 단어·기록은 그대로 두고, 아직 없는 것만 뒤에 덧붙임(소문자 w 기준 중복 제외)
+function seedV4Words() {
+  return SEED_WORDS.filter(x => /^v4_/.test(String(x.id)));
+}
+function upgradeSeedV4Words() {
+  const words = getWords();
+  if (!words.length) return 0; // 단어를 전부 지운 기기에는 다시 심지 않음
+  const haveId = new Set(words.map(x => x.id));
+  const haveW = new Set(words.map(x => String(x.w).trim().toLowerCase()));
+  let added = 0;
+  seedV4Words().forEach(seed => {
+    if (haveId.has(seed.id)) return;
+    const lw = String(seed.w).trim().toLowerCase();
+    if (haveW.has(lw)) return; // 같은 표현이 이미 있으면 중복 추가 안 함
+    words.push(Object.assign({}, seed));
+    haveId.add(seed.id);
+    haveW.add(lw);
+    added++;
+  });
+  if (added) saveWords(words);
+  return added;
+}
+
 // 1회만 시드: 플래그가 있으면 단어를 전부 지워도 다시 심지 않는다.
-// - 처음 여는 기기(!kmv_seeded_v1): 143개 전부 넣고 v1·v2·v3 플래그 저장
-// - kmv_seeded_v1만 있는 기기: 기존 단어·기록 보존, s71~s91 중 없는 것만 추가 후 v2 저장, 이어서 v3 반영
+// - 처음 여는 기기(!kmv_seeded_v1): 154개 전부 넣고 v1·v2·v3·v4 플래그 저장
+// - kmv_seeded_v1만 있는 기기: 기존 단어·기록 보존, s71~s91 중 없는 것만 추가 후 v2 저장, 이어서 v3·v4 반영
 // - kmv_seeded_v2만 있는 기기: 기존 단어·기록 보존, v3 단어 52개를 덧붙이고 빈 품사·예문·해석·오타만 채움
-// - kmv_seeded_v3가 이미 있으면 다시 건드리지 않음
+// - kmv_seeded_v3만 있는 기기: 기존 단어·기록 보존, v4 새 단어 11개 중 없는 것만 덧붙임
+// - kmv_seeded_v4까지 이미 있으면 다시 건드리지 않음
 function initSeed() {
   const seededV1 = localStorage.getItem(SEED_FLAG);
   const seededV2 = localStorage.getItem(SEED_FLAG_V2);
   const seededV3 = localStorage.getItem(SEED_FLAG_V3);
+  const seededV4 = localStorage.getItem(SEED_FLAG_V4);
   if (!seededV1) {
     if (localStorage.getItem(STORE_PREFIX + "words") === null) {
       saveJSON(STORE_PREFIX + "words", SEED_WORDS.map(x => Object.assign({}, x)));
       localStorage.setItem(SEED_FLAG, "1");
       localStorage.setItem(SEED_FLAG_V2, "1");
       localStorage.setItem(SEED_FLAG_V3, "1");
+      localStorage.setItem(SEED_FLAG_V4, "1");
       return;
     }
     if (!seededV2) appendNewSeedWords();
     if (!seededV3) upgradeSeedV3Words();
+    if (!seededV4) upgradeSeedV4Words();
     localStorage.setItem(SEED_FLAG, "1");
     localStorage.setItem(SEED_FLAG_V2, "1");
     localStorage.setItem(SEED_FLAG_V3, "1");
+    localStorage.setItem(SEED_FLAG_V4, "1");
     return;
   }
   if (!seededV2) {
@@ -1502,6 +1543,10 @@ function initSeed() {
   if (!seededV3) {
     upgradeSeedV3Words();
     localStorage.setItem(SEED_FLAG_V3, "1");
+  }
+  if (!seededV4) {
+    upgradeSeedV4Words();
+    localStorage.setItem(SEED_FLAG_V4, "1");
   }
 }
 
@@ -1829,7 +1874,9 @@ const CONFUSABLE_PAIRS = [
   ["s56","s57"],             // either / neither
   ["s59","s60"],             // sensitive / sensible
   ["s11","s31"],             // object / aim
-  ["s72","s86"]              // by chance / come across
+  ["s72","s86"],             // by chance / come across
+  ["v4_07","v4_08"], ["v4_07","v4_09"], ["v4_07","v4_10"], // still / stay still / stand still / sit still
+  ["v4_08","v4_09"], ["v4_08","v4_10"], ["v4_09","v4_10"]
 ];
 function meaningStems(m) {
   return String(m)
@@ -4617,7 +4664,7 @@ document.getElementById("confirmCancelBtn").onclick = () => {
       return;
     }
     applyVocabBackup(clean);
-    initSeed(); // 예전 백업을 복원해도 v3 새 단어 52개(오타·빈 예문)가 바로 채워지도록
+    initSeed(); // 예전 백업을 복원해도 v4 새 단어 11개(및 v3 보완)가 바로 채워지도록
     initRecordSeed();
     initSynSeed(); // 예전 백업(같은 뜻 짝 없음)을 복원하면 기본 13세트가 바로 채워짐
     initIdiomSeed(); // 예전 백업(숙어 없음)을 복원하면 기본 56개가 바로 채워짐
